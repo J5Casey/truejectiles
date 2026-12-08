@@ -10,38 +10,41 @@
 </head>
 <body>
 <header>
-  <h1>TRUEjectiles</h1>
-  <p class="tag">Turn Deadlock projectiles into any image. Everything happens in your browser: your images are never uploaded anywhere.</p>
+  <div>
+    <h1>TRUEjectiles</h1>
+    <p class="tag">Turn Deadlock projectiles into any image. Everything happens in your browser: your images are never uploaded anywhere.</p>
+  </div>
+  <div class="config-actions">
+    <button id="saveCfg" type="button">Save config</button>
+    <label class="btn">Load config<input id="loadCfg" type="file" accept=".json,application/json"></label>
+    <button id="clearAll" type="button" class="danger">Clear all</button>
+  </div>
 </header>
 
 <main>
   <section id="heroes" aria-label="Heroes">
-    <h2>1 · Hero</h2>
+    <h2>Hero</h2>
     <input id="heroFilter" type="search" placeholder="Filter heroes" autocomplete="off">
     <ul id="heroList"></ul>
   </section>
 
   <section id="projectiles" aria-label="Projectiles">
-    <h2>2 · Projectiles <span id="heroName"></span></h2>
+    <h2>Projectiles <span id="heroName"></span></h2>
     <div class="row">
-      <button id="selAllHero" type="button">Select all for hero</button>
-      <button id="selNone" type="button">Clear selection</button>
-    </div>
-    <div class="row">
-      <button id="allOn" type="button">Everything on</button>
-      <button id="allOff" type="button">Everything off</button>
+      <button id="applyHero" type="button" class="accent">Apply brush to all of <span id="heroName2"></span></button>
+      <button id="clearHero" type="button">Clear <span id="heroName3"></span></button>
     </div>
     <ul id="projList"></ul>
-    <p class="hint">Changes on the right apply to every ticked projectile. Ticked projectiles stay ticked when you switch hero.</p>
+    <p class="hint"><b>Apply</b> paints the brush onto a projectile. <b>×</b> puts the game's normal effect back. Click a thumbnail to load that projectile's look into the brush.</p>
   </section>
 
-  <section id="settings" aria-label="Settings">
-    <h2>3 · Look <span id="selCount"></span></h2>
+  <section id="brush" aria-label="Brush">
+    <h2>Brush</h2>
 
-    <label class="field">Image
+    <div class="field">Image
       <div id="imageList" class="images"></div>
       <label class="upload">+ Add your own image<input id="upload" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
-    </label>
+    </div>
 
     <div class="field">Background <output id="bgLabel"></output>
       <div id="bgModes" class="seg">
@@ -53,6 +56,7 @@
         <input id="tol" type="range" min="1" max="160" step="1">
       </label>
       <p id="bgStatus" class="hint"></p>
+      <p class="hint">Background is part of the image: it changes everywhere this image is used.</p>
     </div>
 
     <label class="field">Image quality <output id="qualityOut"></output>
@@ -67,15 +71,14 @@
       <canvas id="previewCanvas" width="160" height="160"></canvas>
       <div class="scale" title="Roughly one hero's height"><span>hero</span></div>
     </div>
-    <button id="enableSel" type="button" class="secondary">Turn ticked projectiles on</button>
-    <button id="disableSel" type="button" class="secondary">Turn ticked projectiles off</button>
+    <button id="applyAll" type="button" class="accent wide">Apply brush to every projectile</button>
   </section>
 </main>
 
 <footer>
   <div id="summary"></div>
   <button id="build" type="button" class="primary">Build truejectiles.vpk</button>
-  <p class="hint">Then drag the file into Deadlock Mod Manager (or add it as a local mod).</p>
+  <p class="hint">Then drag the file into Deadlock Mod Manager (or add it as a local mod). Your setup autosaves in this browser.</p>
   <p id="status" role="status"></p>
 </footer>
 </body>
