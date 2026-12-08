@@ -106,7 +106,21 @@ function rasterize(image, q) {
 }
 
 // ── painting ────────────────────────────────────────────────────────────
-function paint(paths) { for (const p of paths) state.assign.set(p, { ...state.brush }); render(); autosave(); }
+function paint(paths) { for (const p of paths) state.assign.set(p, { ...state.brush }); render(); autosave(); popTrue(paths.length); }
+
+// a little "True." floats up from wherever you clicked
+const POPS = ["True.", "True...", "So true.", "TRUE.", "Very true."];
+let lastPointer = { x: innerWidth / 2, y: innerHeight / 2 };
+addEventListener("pointerdown", (e) => { lastPointer = { x: e.clientX, y: e.clientY }; }, { capture: true });
+function popTrue(count) {
+  if (!count || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const text = count > 1 ? `${count}× ${POPS[3]}` : POPS[Math.floor(Math.random() * POPS.length)];
+  const pop = el("div", { className: "true-pop", textContent: text });
+  pop.style.left = lastPointer.x + "px";
+  pop.style.top = (lastPointer.y - 20) + "px";
+  document.body.append(pop);
+  pop.addEventListener("animationend", () => pop.remove());
+}
 function clear(paths) { for (const p of paths) state.assign.delete(p); render(); autosave(); }
 function pickUp(path) { const a = state.assign.get(path); if (a) { state.brush = { ...a }; render(); } }
 
