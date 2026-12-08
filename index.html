@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>deadlock-image</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="src/style.css">
+<script type="module" src="src/app.js"></script>
+</head>
+<body>
+<header>
+  <h1>deadlock-image</h1>
+  <p class="tag">Turn Deadlock projectiles into any image. Everything happens in your browser: your images are never uploaded anywhere.</p>
+</header>
+
+<main>
+  <section id="heroes" aria-label="Heroes">
+    <h2>1 · Hero</h2>
+    <input id="heroFilter" type="search" placeholder="Filter heroes" autocomplete="off">
+    <ul id="heroList"></ul>
+  </section>
+
+  <section id="projectiles" aria-label="Projectiles">
+    <h2>2 · Projectiles <span id="heroName"></span></h2>
+    <div class="row">
+      <button id="selAllHero" type="button">Select all for hero</button>
+      <button id="selNone" type="button">Clear selection</button>
+    </div>
+    <ul id="projList"></ul>
+    <p class="hint">Changes on the right apply to every ticked projectile. Ticked projectiles stay ticked when you switch hero.</p>
+  </section>
+
+  <section id="settings" aria-label="Settings">
+    <h2>3 · Look <span id="selCount"></span></h2>
+
+    <label class="field">Image
+      <div id="imageList" class="images"></div>
+      <label class="upload">+ Add your own image<input id="upload" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+    </label>
+
+    <label class="field">Image quality <output id="qualityOut"></output>
+      <input id="quality" type="range" min="0" max="11" step="1">
+    </label>
+
+    <label class="field">In-game size <output id="sizeOut"></output>
+      <input id="size" type="range" min="0" max="1000" step="1">
+    </label>
+
+    <div class="preview">
+      <canvas id="previewCanvas" width="160" height="160"></canvas>
+      <div class="scale" title="Roughly one hero's height"><span>hero</span></div>
+    </div>
+    <button id="enableSel" type="button" class="secondary">Turn ticked projectiles on</button>
+    <button id="disableSel" type="button" class="secondary">Turn ticked projectiles off</button>
+  </section>
+</main>
+
+<footer>
+  <div id="summary"></div>
+  <button id="build" type="button" class="primary">Build deadlock-image.vpk</button>
+  <p class="hint">Then drag the file into Deadlock Mod Manager (or add it as a local mod).</p>
+  <p id="status" role="status"></p>
+</footer>
+</body>
+</html>
