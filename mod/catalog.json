@@ -1,0 +1,1063 @@
+{
+ "hero_base": {
+  "citadel_weapon_inferno_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/inferno/inferno_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_inferno": {
+  "citadel_weapon_inferno_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/inferno/inferno_tracer.vpcf"
+   ]
+  },
+  "ability_incendiary_projectile": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/inferno/inferno_napalm_tracking_proj.vpcf"
+   ]
+  }
+ },
+ "hero_gigawatt": {
+  "citadel_weapon_gigawatt_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/gigawatt/gigawatt_tracer.vpcf"
+   ]
+  },
+  "citadel_ability_lightning_ball": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/gigawatt/gigawatt_lightning_ball.vpcf"
+   ]
+  },
+  "ability_power_surge": {
+   "slot": "ESlot_Signature_3",
+   "particles": [
+    "particles/weapon_fx/electric_bullets_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_hornet": {
+  "citadel_weapon_hornet_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/hornet/hornet_tracer.vpcf"
+   ]
+  },
+  "citadel_ability_hornet_chain": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/hornet/hornet_chain_projectile.vpcf"
+   ]
+  },
+  "citadel_ability_hornet_sting": {
+   "slot": "ESlot_Signature_3",
+   "particles": [
+    "particles/abilities/hornet/hornet_dagger.vpcf"
+   ]
+  }
+ },
+ "hero_ghost": {
+  "citadel_weapon_ghost_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/ghost/ghost_tracer.vpcf"
+   ]
+  },
+  "ability_blood_shards": {
+   "slot": "ESlot_Signature_3",
+   "particles": [
+    "particles/abilities/ghost/ghost_blood_shard_dagger.vpcf"
+   ]
+  }
+ },
+ "hero_atlas": {
+  "citadel_weapon_bull_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/bull/bull_shotgun_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_wraith": {
+  "citadel_weapon_wraith_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/wraith/wraith_tracer.vpcf"
+   ]
+  },
+  "citadel_ability_psychic_lift": {
+   "slot": "ESlot_Signature_4",
+   "particles": [
+    "particles/abilities/wraith/wraith_psychic_lift_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_forge": {
+  "citadel_weapon_engineer_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/mcginnis/mcginnis_tracer.vpcf"
+   ]
+  },
+  "citadel_ability_shieldedsentry": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/weapon_fx/mcginnis/mcginnis_sentry_tracer.vpcf",
+    "particles/abilities/mcginnis/mcginnis_sentry_deploy_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_chrono": {
+  "citadel_weapon_chrono_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/chrono/chrono_tracer.vpcf"
+   ]
+  },
+  "citadel_ability_chrono_pulse_grenade": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/chrono/chrono_time_bomb_projectile.vpcf"
+   ]
+  },
+  "citadel_ability_chrono_kinetic_carbine": {
+   "slot": "ESlot_Signature_3",
+   "particles": [
+    "particles/abilities/chrono/chrono_time_carbine_tracer.vpcf"
+   ]
+  },
+  "citadel_ability_chrono_swap": {
+   "slot": "ESlot_Signature_4",
+   "particles": [
+    "particles/abilities/chrono/chrono_swap_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_dynamo": {
+  "citadel_weapon_sumo_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/dynamo/dynamo_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_kelvin": {
+  "citadel_weapon_kelvin_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/kelvin/kelvin_bullet_tracer.vpcf"
+   ]
+  },
+  "ability_ice_grenade": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/kelvin/kelvin_ice_grenade_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_haze": {
+  "citadel_weapon_haze_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/haze/haze_tracer.vpcf"
+   ]
+  },
+  "ability_sleep_dagger": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/haze/haze_sleep_dagger_proj.vpcf"
+   ]
+  }
+ },
+ "hero_astro": {
+  "citadel_weapon_astro_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/astro/astro_tracer.vpcf"
+   ]
+  },
+  "ability_crackshot": {
+   "slot": "ESlot_Signature_3",
+   "particles": [
+    "particles/abilities/astro/astro_trick_shot_fired_projectile.vpcf"
+   ]
+  },
+  "ability_gravity_lasso": {
+   "slot": "ESlot_Signature_4",
+   "particles": [
+    "particles/abilities/astro/astro_lasso_proj.vpcf"
+   ]
+  }
+ },
+ "hero_bebop": {
+  "citadel_weapon_bebop_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/empty_tracer.vpcf"
+   ]
+  },
+  "citadel_ability_sticky_bomb": {
+   "slot": "ESlot_Signature_2",
+   "particles": [
+    "particles/abilities/bebop/bebop_sticky_bomb_preview.vpcf"
+   ]
+  },
+  "citadel_ability_hook": {
+   "slot": "ESlot_Signature_3",
+   "particles": [
+    "particles/abilities/bebop/bebop_hook_bullet.vpcf",
+    "particles/weapon_fx/trail_grapple.vpcf"
+   ]
+  }
+ },
+ "hero_nano": {
+  "citadel_weapon_nano_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/nano/nano_tracer.vpcf"
+   ]
+  },
+  "ability_nano_clustergrenade": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/nano/nano_cluster_grenade.vpcf"
+   ]
+  }
+ },
+ "hero_orion": {
+  "citadel_weapon_archer_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/archer/archer_tracer.vpcf"
+   ]
+  },
+  "ability_charged_shot": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/archer/archer_charged_shot_proj.vpcf"
+   ]
+  }
+ },
+ "hero_krill": {
+  "citadel_weapon_digger_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/digger/digger_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_shiv": {
+  "citadel_weapon_shiv_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/shiv/shiv_shotgun_tracer.vpcf"
+   ]
+  },
+  "citadel_weapon_shiv_alt": {
+   "slot": "ESlot_Weapon_Secondary",
+   "particles": [
+    "particles/weapon_fx/shiv/shiv_shotgun_alt_tracer.vpcf"
+   ]
+  },
+  "citadel_ability_shiv_dagger": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/shiv/shiv_thrown_shiv.vpcf"
+   ]
+  }
+ },
+ "hero_tengu": {
+  "citadel_weapon_tengu_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/tengu/tengu_tracer.vpcf"
+   ]
+  },
+  "citadel_ability_tengu_urn": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/tengu/tengu_stone_squall_projectile.vpcf"
+   ]
+  },
+  "citadel_ability_tangotether": {
+   "slot": "ESlot_Signature_2",
+   "particles": [
+    "particles/abilities/shiv/shiv_thrown_shiv.vpcf"
+   ]
+  },
+  "citadel_ability_tengu_airlift": {
+   "slot": "ESlot_Signature_4",
+   "particles": [
+    "particles/abilities/tengu/tengu_airlift_bomb_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_kali": {
+  "citadel_weapon_kali_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/kali/primary_weapon.vpcf"
+   ]
+  }
+ },
+ "hero_warden": {
+  "citadel_weapon_warden_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/warden/warden_tracer.vpcf"
+   ]
+  },
+  "ability_warden_crowd_control": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/warden/warden_flask_grenade_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_yamato": {
+  "citadel_weapon_yamato_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/yamato/yamato_tracer.vpcf"
+   ]
+  },
+  "citadel_weapon_yamato_alt": {
+   "slot": "ESlot_Weapon_Secondary",
+   "particles": [
+    "particles/abilities/yamato/yamato_explosive_dart_projectile.vpcf"
+   ]
+  },
+  "citadel_ability_flying_strike": {
+   "slot": "ESlot_Signature_2",
+   "particles": [
+    "particles/abilities/shiv/shiv_thrown_shiv.vpcf"
+   ]
+  }
+ },
+ "hero_lash": {
+  "citadel_weapon_lash_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/lash/lash_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_viscous": {
+  "citadel_weapon_viscous_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/abilities/viscous/viscous_projectile.vpcf"
+   ]
+  },
+  "citadel_weapon_viscous_set_2": {
+   "slot": "ESlot_Weapon_Secondary",
+   "particles": [
+    "particles/weapon_fx/viscous/viscous_projectile_alt.vpcf"
+   ]
+  }
+ },
+ "hero_gunslinger": {
+  "citadel_weapon_gunslinger2_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/gunslinger/gunslinger_tracer.vpcf"
+   ]
+  },
+  "citadel_ability_chrono_pulse_grenade": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/chrono/chrono_time_bomb_projectile.vpcf"
+   ]
+  },
+  "gunslinger_knockbackblast": {
+   "slot": "ESlot_Signature_2",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  },
+  "gunslinger_demonMark": {
+   "slot": "ESlot_Signature_3",
+   "particles": [
+    "particles/abilities/astro/astro_trick_shot_fired_projectile.vpcf"
+   ]
+  },
+  "ability_gunslinger_salvo": {
+   "slot": "ESlot_Signature_4",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_yakuza": {
+  "citadel_weapon_yakuza_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  },
+  "yakuza_shakedown_target": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/kelvin/kelvin_ice_grenade_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_genericperson": {
+  "citadel_weapon_genericperson_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/genericperson/genericperson_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_wrecker": {
+  "citadel_weapon_wrecker_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  },
+  "citadel_ability_wrecker_bouldergrenade": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/wrecker/wrecker_boulder_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_rutger": {
+  "citadel_weapon_rutger_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/digger/digger_tracer.vpcf"
+   ]
+  },
+  "rutger_rocket": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/rutger/rutger_rocket_tracer.vpcf"
+   ]
+  },
+  "rutger_force_field": {
+   "slot": "ESlot_Signature_2",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf",
+    "particles/abilities/chrono/chrono_sphere_projectile.vpcf"
+   ]
+  },
+  "rutger_pulse": {
+   "slot": "ESlot_Signature_4",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_synth": {
+  "citadel_weapon_synth_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/pocket/pocket_tracer.vpcf"
+   ]
+  },
+  "synth_barrage": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/pocket/pocket_barrage_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_thumper": {
+  "citadel_weapon_thumper_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/warden/warden_tracer.vpcf"
+   ]
+  },
+  "thumper_ability_1": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/archer/archer_charged_shot_proj.vpcf"
+   ]
+  }
+ },
+ "hero_mirage": {
+  "citadel_weapon_mirage_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/mirage/mirage_tracer.vpcf"
+   ]
+  },
+  "mirage_fire_beetles": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/mirage/mirage_flying_beetle_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_slork": {
+  "citadel_weapon_slork_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/fathom/fathom_tracer.vpcf"
+   ]
+  },
+  "fathom_reefdweller_harpoon": {
+   "slot": "ESlot_Signature_3",
+   "particles": [
+    "particles/abilities/fathom/fathom_ult_harpoon.vpcf"
+   ]
+  },
+  "fathom_lurkers_ambush": {
+   "slot": "ESlot_Signature_4",
+   "particles": [
+    "particles/abilities/fathom/fathom_ult_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_cadence": {
+  "citadel_weapon_cadence_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_targetdummy": {
+  "citadel_weapon_targetdummy_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/targetdummy/targetdummy_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_bomber": {
+  "citadel_weapon_bomber_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  },
+  "ability_charged_bomb": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/ghost/ghost_blood_bomb_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_shieldguy": {
+  "citadel_weapon_shieldguy_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_viper": {
+  "citadel_weapon_viper_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/viper/viper_tracer.vpcf"
+   ]
+  },
+  "ability_viper_debuffdagger": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/viper/viper_debuffdagger_proj.vpcf"
+   ]
+  },
+  "ability_viper_venom": {
+   "slot": "ESlot_Signature_2",
+   "particles": [
+    "particles/abilities/viper/viper_venom_tracer.vpcf"
+   ]
+  },
+  "ability_viper_petrifybola": {
+   "slot": "ESlot_Signature_4",
+   "particles": [
+    "particles/abilities/viper/viper_petrifybola_proj.vpcf"
+   ]
+  }
+ },
+ "hero_vandal": {
+  "citadel_weapon_vandal_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_magician": {
+  "citadel_weapon_magician_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/magician/magician_tracer_wand.vpcf"
+   ]
+  },
+  "ability_magician_magicbolt": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  },
+  "ability_magician_cloneturret": {
+   "slot": "ESlot_Signature_2",
+   "particles": [
+    "particles/weapon_fx/magician/magician_tracer_clone.vpcf",
+    "particles/weapon_fx/ghost/ghost_tracer.vpcf"
+   ]
+  },
+  "ability_magician_animalhexarea": {
+   "slot": "ESlot_Signature_3",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  },
+  "ability_magician_copyult": {
+   "slot": "ESlot_Signature_4",
+   "particles": [
+    "particles/abilities/magician/magician_hex_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_trapper": {
+  "citadel_weapon_trapper_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/trapper/trapper_tracer.vpcf"
+   ]
+  },
+  "ability_trapper_poisonjar": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/warden/warden_flask_grenade_projectile.vpcf"
+   ]
+  },
+  "ability_trapper_spiderwave": {
+   "slot": "ESlot_Signature_4",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_operative": {
+  "citadel_weapon_operative_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/abilities/operative/operative_tracer.vpcf"
+   ]
+  },
+  "operative_blindside": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/operative/operative_grenade_projectile.vpcf"
+   ]
+  },
+  "operative_umbrella_maneuver": {
+   "slot": "ESlot_Signature_2",
+   "particles": [
+    "particles/abilities/operative/operative_umbrella_shot.vpcf",
+    "particles/weapon_fx/demoman/demoman_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_vampirebat": {
+  "citadel_weapon_vampirebat_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/vampirebat/vampirebat_tracer.vpcf"
+   ]
+  },
+  "ability_vampirebat_steallife": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/vampirebat/vampirebat_dagger_proj.vpcf"
+   ]
+  },
+  "ability_vampirebat_batswarm": {
+   "slot": "ESlot_Signature_4",
+   "particles": [
+    "particles/abilities/vampirebat/vampirebat_batswarm_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_drifter": {
+  "drifter_shadow_mark": {
+   "slot": "ESlot_Signature_2",
+   "particles": [
+    "particles/abilities/drifter/drifter_stalkers_mark_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_priest": {
+  "citadel_weapon_priest_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/priest/priest_tracer.vpcf"
+   ]
+  },
+  "ability_priest_flashbang": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/priest/priest_flashbang_proj.vpcf"
+   ]
+  },
+  "ability_priest_knockback": {
+   "slot": "ESlot_Signature_2",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  },
+  "ability_priest_beartrap": {
+   "slot": "ESlot_Signature_3",
+   "particles": [
+    "particles/abilities/priest/priest_snaptrap_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_frank": {
+  "citadel_weapon_frank_set2": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/frank/frank_tracer.vpcf"
+   ]
+  },
+  "ability_frank_shocktarget2": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/frank/frank_shock_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_bookworm": {
+  "citadel_weapon_bookworm_set2": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/bookworm/bookworm_base_attack_v2.vpcf"
+   ]
+  },
+  "ability_bookworm_dragonfire": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/bookworm/bookworm_dragonfire_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_boho": {
+  "citadel_weapon_boho_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/boho/boho_weapon_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_doorman": {
+  "citadel_weapon_doorman_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/doorman/doorman_tracer.vpcf"
+   ]
+  },
+  "ability_doorman_bomb": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/chrono/chrono_time_bomb_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_skyrunner": {
+  "citadel_weapon_skyrunner_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  },
+  "ability_skyrunner_swingline": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/astro/astro_lasso_proj.vpcf"
+   ]
+  },
+  "ability_skyrunner_magic_beam": {
+   "slot": "ESlot_Signature_2",
+   "particles": [
+    "particles/abilities/lash/lash_grenade_projectile.vpcf"
+   ]
+  },
+  "ability_gunslinger_salvo": {
+   "slot": "ESlot_Signature_4",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  },
+  "citadel_weapon_skyrunner_alt": {
+   "slot": "ESlot_Weapon_Secondary",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_swan": {
+  "citadel_weapon_swan_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_punkgoat": {
+  "citadel_weapon_punkgoat_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/punkgoat/punkgoat_tracer.vpcf"
+   ]
+  },
+  "ability_punkgoat_tether": {
+   "slot": "ESlot_Signature_4",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_druid": {
+  "citadel_weapon_druid_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  },
+  "ability_druid_leech_seed": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/ghost/ghost_blood_shard_dagger.vpcf"
+   ]
+  },
+  "ability_druid_helicopter_seeds": {
+   "slot": "ESlot_Signature_2",
+   "particles": [
+    "particles/abilities/druid/druid_maple_seed.vpcf"
+   ]
+  }
+ },
+ "hero_graf": {
+  "citadel_weapon_graf_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_fortuna": {
+  "citadel_weapon_fortuna_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_necro": {
+  "ability_necro_hauntingskull": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/necro/necro_haunting_skull_container_projectile.vpcf",
+    "particles/abilities/necro/necro_haunting_skull_projectile.vpcf"
+   ]
+  },
+  "ability_necro_gravestone": {
+   "slot": "ESlot_Signature_4",
+   "particles": [
+    "particles/abilities/ghost/ghost_blood_bomb_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_fencer": {
+  "ability_fencer_riposte": {
+   "slot": "ESlot_Signature_2",
+   "particles": [
+    "particles/weapon_fx/reactive_armor_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_deadpack": {
+  "ability_deadpack_primary_weapon_charge": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/airheart/airheart_tracer.vpcf",
+    "particles/weapon_fx/airheart/airheart_charged_shot_proj.vpcf"
+   ]
+  }
+ },
+ "hero_familiar": {
+  "ability_familiar_primary_weapon_bubblegun": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/familiar/familiar_tracer.vpcf"
+   ]
+  },
+  "ability_familiar_ability02": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/familiar/familiar_pillow_projectile.vpcf"
+   ]
+  },
+  "ability_familiar_helpinghands": {
+   "slot": "ESlot_Signature_3",
+   "particles": [
+    "particles/abilities/familiar/familiar_helpinghand_cast_projectile.vpcf"
+   ]
+  },
+  "ability_familiar_ability01": {
+   "slot": "ESlot_Signature_4",
+   "particles": [
+    "particles/upgrades/silence_wave_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_werewolf": {
+  "citadel_weapon_werewolf_rifle": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/werewolf/werewolf_shotgun_tracer.vpcf"
+   ]
+  },
+  "ability_werewolf_netshot": {
+   "slot": "ESlot_Signature_3",
+   "particles": [
+    "particles/abilities/werewolf/werewolf_bolo_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_unicorn": {
+  "citadel_weapon_unicorn_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/unicorn/unicorn_tracer.vpcf"
+   ]
+  },
+  "ability_unicorn_radiantblast": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/unicorn/unicorn_lighteater_projectile.vpcf"
+   ]
+  },
+  "ability_unicorn_dazzlingorb": {
+   "slot": "ESlot_Signature_4",
+   "particles": [
+    "particles/abilities/unicorn/unicorn_ball_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_opera": {
+  "citadel_weapon_opera_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/default_tracer.vpcf"
+   ]
+  }
+ },
+ "hero_ratking": {
+  "citadel_weapon_ratking_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/ratking/ratking_tracer.vpcf"
+   ]
+  },
+  "ability_ratking_scrap_grenade": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/weapon_fx/ratking/ratking_tracer.vpcf",
+    "particles/abilities/ratking/ratking_scrap_grenade_clock_projectile.vpcf"
+   ]
+  },
+  "ability_ratking_ratnibble": {
+   "slot": "ESlot_Signature_2",
+   "particles": [
+    "particles/abilities/ratking/ratking_nibble_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_chessmaster": {
+  "citadel_weapon_chessmaster_shotgun": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/chessmaster/chessmaster_tracer.vpcf"
+   ]
+  },
+  "ability_chessmaster_throwbishop": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/weapon_fx/chessmaster/chessmaster_bishop_tracer.vpcf",
+    "particles/abilities/chessmaster/chessmaster_bishop_cast_projectile.vpcf"
+   ]
+  },
+  "ability_chessmaster_forkpiece": {
+   "slot": "ESlot_Signature_3",
+   "particles": [
+    "particles/abilities/chessmaster/chessmaster_knight_projectile.vpcf"
+   ]
+  },
+  "ability_chessmaster_queen": {
+   "slot": "ESlot_Signature_4",
+   "particles": [
+    "particles/abilities/chessmaster/chessmaster_knight_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_artist": {
+  "citadel_weapon_artist_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/artist/artist_weapon_projectile.vpcf"
+   ]
+  },
+  "ability_artist_homingbrush": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/artist/artist_homingbrush_projectile.vpcf"
+   ]
+  },
+  "ability_artist_tether": {
+   "slot": "ESlot_Signature_3",
+   "particles": [
+    "particles/abilities/artist/artist_immobilize_projectile.vpcf"
+   ]
+  },
+  "ability_artist_bamboogrove": {
+   "slot": "ESlot_Signature_4",
+   "particles": [
+    "particles/abilities/artist/artist_tiger.vpcf"
+   ]
+  }
+ },
+ "hero_nurse": {
+  "citadel_weapon_nurse_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/nurse/nurse_projectile.vpcf"
+   ]
+  },
+  "ability_nurse_leech_therapy": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/abilities/nurse/nurse_leech_jar_projectile.vpcf"
+   ]
+  }
+ },
+ "hero_baba": {
+  "citadel_weapon_baba_set": {
+   "slot": "ESlot_Weapon_Primary",
+   "particles": [
+    "particles/weapon_fx/baba/baba_tracer.vpcf"
+   ]
+  },
+  "ability_baba_bubbling_brew": {
+   "slot": "ESlot_Signature_1",
+   "particles": [
+    "particles/weapon_fx/baba/baba_tracer_charged.vpcf"
+   ]
+  }
+ }
+}
