@@ -21,9 +21,16 @@
   <div class="config-actions">
     <select id="preset" aria-label="Start from a preset">
       <option value="">Start from preset…</option>
-      <option value="normal">Normal (GameBanana default)</option>
-      <option value="big">Big</option>
-      <option value="huge">Huge</option>
+      <optgroup label="Transparent background">
+        <option value="normal-transparent">Normal</option>
+        <option value="big-transparent">Big</option>
+        <option value="huge-transparent">Huge</option>
+      </optgroup>
+      <optgroup label="White background">
+        <option value="normal-white">Normal</option>
+        <option value="big-white">Big</option>
+        <option value="huge-white">Huge</option>
+      </optgroup>
     </select>
     <button id="saveCfg" type="button">Save config</button>
     <label class="btn">Load config<input id="loadCfg" type="file" accept=".json,application/json"></label>

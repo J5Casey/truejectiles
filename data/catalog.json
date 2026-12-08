@@ -14,9 +14,11 @@
     "name": "Napalm",
     "particles": [
      "particles/abilities/inferno/inferno_napalm_tracking_proj.vpcf"
-    ]
+    ],
+    "icon": "inferno_molotov.webp"
    }
-  }
+  },
+  "icon": "inferno_sm.webp"
  },
  "hero_gigawatt": {
   "name": "Seven",
@@ -33,16 +35,19 @@
     "name": "Lightning Ball",
     "particles": [
      "particles/abilities/gigawatt/gigawatt_lightning_ball.vpcf"
-    ]
+    ],
+    "icon": "giga_ball.webp"
    },
    "ability_power_surge": {
     "slot": "ESlot_Signature_3",
     "name": "Power Surge",
     "particles": [
      "particles/weapon_fx/electric_bullets_tracer.vpcf"
-    ]
+    ],
+    "icon": "giga_chain.webp"
    }
-  }
+  },
+  "icon": "gigawatt_sm.webp"
  },
  "hero_hornet": {
   "name": "Vindicta",
@@ -59,16 +64,19 @@
     "name": "Stake",
     "particles": [
      "particles/abilities/hornet/hornet_chain_projectile.vpcf"
-    ]
+    ],
+    "icon": "vindicta_stake.webp"
    },
    "citadel_ability_hornet_sting": {
     "slot": "ESlot_Signature_3",
     "name": "Crow Familiar",
     "particles": [
      "particles/abilities/hornet/hornet_dagger.vpcf"
-    ]
+    ],
+    "icon": "hornet_crow.webp"
    }
-  }
+  },
+  "icon": "hornet_sm.webp"
  },
  "hero_ghost": {
   "name": "Lady Geist",
@@ -85,9 +93,11 @@
     "name": "Malice",
     "particles": [
      "particles/abilities/ghost/ghost_blood_shard_dagger.vpcf"
-    ]
+    ],
+    "icon": "geist_dagger.webp"
    }
-  }
+  },
+  "icon": "spectre_sm.webp"
  },
  "hero_atlas": {
   "name": "Abrams",
@@ -99,7 +109,8 @@
      "particles/weapon_fx/bull/bull_shotgun_tracer.vpcf"
     ]
    }
-  }
+  },
+  "icon": "bull_sm.webp"
  },
  "hero_wraith": {
   "name": "Wraith",
@@ -116,9 +127,11 @@
     "name": "Telekinesis",
     "particles": [
      "particles/abilities/wraith/wraith_psychic_lift_projectile.vpcf"
-    ]
+    ],
+    "icon": "wraith_lift.webp"
    }
-  }
+  },
+  "icon": "wraith_sm.webp"
  },
  "hero_forge": {
   "name": "McGinnis",
@@ -136,9 +149,11 @@
     "particles": [
      "particles/weapon_fx/mcginnis/mcginnis_sentry_tracer.vpcf",
      "particles/abilities/mcginnis/mcginnis_sentry_deploy_projectile.vpcf"
-    ]
+    ],
+    "icon": "engineer_turret.webp"
    }
-  }
+  },
+  "icon": "engineer_sm.webp"
  },
  "hero_chrono": {
   "name": "Paradox",
@@ -155,23 +170,27 @@
     "name": "Pulse Grenade",
     "particles": [
      "particles/abilities/chrono/chrono_time_bomb_projectile.vpcf"
-    ]
+    ],
+    "icon": "chrono_time_bomb.webp"
    },
    "citadel_ability_chrono_kinetic_carbine": {
     "slot": "ESlot_Signature_3",
     "name": "Kinetic Carbine",
     "particles": [
      "particles/abilities/chrono/chrono_time_carbine_tracer.vpcf"
-    ]
+    ],
+    "icon": "duo_attack.webp"
    },
    "citadel_ability_chrono_swap": {
     "slot": "ESlot_Signature_4",
     "name": "Paradoxical Swap",
     "particles": [
      "particles/abilities/chrono/chrono_swap_projectile.vpcf"
-    ]
+    ],
+    "icon": "chrono_swap.webp"
    }
-  }
+  },
+  "icon": "chrono_sm.webp"
  },
  "hero_dynamo": {
   "name": "Dynamo",
@@ -183,7 +202,8 @@
      "particles/weapon_fx/dynamo/dynamo_tracer.vpcf"
     ]
    }
-  }
+  },
+  "icon": "sumo_sm.webp"
  },
  "hero_kelvin": {
   "name": "Kelvin",
@@ -200,9 +220,11 @@
     "name": "Frost Grenade",
     "particles": [
      "particles/abilities/kelvin/kelvin_ice_grenade_projectile.vpcf"
-    ]
+    ],
+    "icon": "freezing_grenade.webp"
    }
-  }
+  },
+  "icon": "kelvin_sm.webp"
  },
  "hero_haze": {
   "name": "Haze",
@@ -219,9 +241,11 @@
     "name": "Sleep Dagger",
     "particles": [
      "particles/abilities/haze/haze_sleep_dagger_proj.vpcf"
-    ]
+    ],
+    "icon": "haze_sleep_dagger.webp"
    }
-  }
+  },
+  "icon": "haze_sm.webp"
  },
  "hero_astro": {
   "name": "Holliday",
@@ -238,16 +262,19 @@
     "name": "Crackshot",
     "particles": [
      "particles/abilities/astro/astro_trick_shot_fired_projectile.vpcf"
-    ]
+    ],
+    "icon": "holliday_crackshot.webp"
    },
    "ability_gravity_lasso": {
     "slot": "ESlot_Signature_4",
     "name": "Spirit Lasso",
     "particles": [
      "particles/abilities/astro/astro_lasso_proj.vpcf"
-    ]
+    ],
+    "icon": "holliday_spirit_lasso.webp"
    }
-  }
+  },
+  "icon": "astro_sm.webp"
  },
  "hero_bebop": {
   "name": "Bebop",
@@ -257,9 +284,11 @@
     "name": "Grapple Arm",
     "particles": [
      "particles/abilities/bebop/bebop_hook_bullet.vpcf"
-    ]
+    ],
+    "icon": "bebop_hook.webp"
    }
-  }
+  },
+  "icon": "bebop_sm.webp"
  },
  "hero_nano": {
   "name": "Calico",
@@ -276,9 +305,11 @@
     "name": "Gloom Bombs",
     "particles": [
      "particles/abilities/nano/nano_cluster_grenade.vpcf"
-    ]
+    ],
+    "icon": "nano_clustergrenade.webp"
    }
-  }
+  },
+  "icon": "nano_sm.webp"
  },
  "hero_orion": {
   "name": "Grey Talon",
@@ -295,9 +326,11 @@
     "name": "Charged Shot",
     "particles": [
      "particles/abilities/archer/archer_charged_shot_proj.vpcf"
-    ]
+    ],
+    "icon": "archer_charged_shot.webp"
    }
-  }
+  },
+  "icon": "archer_sm.webp"
  },
  "hero_krill": {
   "name": "Mo & Krill",
@@ -309,7 +342,8 @@
      "particles/weapon_fx/digger/digger_tracer.vpcf"
     ]
    }
-  }
+  },
+  "icon": "digger_sm.webp"
  },
  "hero_shiv": {
   "name": "Shiv",
@@ -333,9 +367,11 @@
     "name": "Serrated Knives",
     "particles": [
      "particles/abilities/shiv/shiv_thrown_shiv.vpcf"
-    ]
+    ],
+    "icon": "shiv_toss.webp"
    }
-  }
+  },
+  "icon": "shiv_sm.webp"
  },
  "hero_tengu": {
   "name": "Ivy",
@@ -352,23 +388,27 @@
     "name": "Entangling Thorns",
     "particles": [
      "particles/abilities/tengu/tengu_stone_squall_projectile.vpcf"
-    ]
+    ],
+    "icon": "tengu_storm_flask.webp"
    },
    "citadel_ability_tangotether": {
     "slot": "ESlot_Signature_2",
     "name": "Kudzu Connection",
     "particles": [
      "particles/abilities/shiv/shiv_thrown_shiv.vpcf"
-    ]
+    ],
+    "icon": "tengu_tether.webp"
    },
    "citadel_ability_tengu_airlift": {
     "slot": "ESlot_Signature_4",
     "name": "Air Drop",
     "particles": [
      "particles/abilities/tengu/tengu_airlift_bomb_projectile.vpcf"
-    ]
+    ],
+    "icon": "tengu_lightning_crash.webp"
    }
-  }
+  },
+  "icon": "tengu_sm.webp"
  },
  "hero_warden": {
   "name": "Warden",
@@ -385,9 +425,11 @@
     "name": "Alchemical Flask",
     "particles": [
      "particles/abilities/warden/warden_flask_grenade_projectile.vpcf"
-    ]
+    ],
+    "icon": "warden_crowd_control.webp"
    }
-  }
+  },
+  "icon": "warden_sm.webp"
  },
  "hero_yamato": {
   "name": "Yamato",
@@ -411,9 +453,11 @@
     "name": "Flying Slash",
     "particles": [
      "particles/abilities/shiv/shiv_thrown_shiv.vpcf"
-    ]
+    ],
+    "icon": "yamato_flying_strike.webp"
    }
-  }
+  },
+  "icon": "yamato_sm.webp"
  },
  "hero_lash": {
   "name": "Lash",
@@ -425,7 +469,8 @@
      "particles/weapon_fx/lash/lash_tracer.vpcf"
     ]
    }
-  }
+  },
+  "icon": "lash_sm.webp"
  },
  "hero_viscous": {
   "name": "Viscous",
@@ -444,7 +489,8 @@
      "particles/weapon_fx/viscous/viscous_projectile_alt.vpcf"
     ]
    }
-  }
+  },
+  "icon": "viscous_sm.webp"
  },
  "hero_synth": {
   "name": "Pocket",
@@ -461,9 +507,11 @@
     "name": "Barrage",
     "particles": [
      "particles/abilities/pocket/pocket_barrage_tracer.vpcf"
-    ]
+    ],
+    "icon": "synth_barrage.webp"
    }
-  }
+  },
+  "icon": "synth_sm.webp"
  },
  "hero_mirage": {
   "name": "Mirage",
@@ -480,9 +528,11 @@
     "name": "Fire Scarabs",
     "particles": [
      "particles/abilities/mirage/mirage_flying_beetle_projectile.vpcf"
-    ]
+    ],
+    "icon": "mirage_fire_beetles.webp"
    }
-  }
+  },
+  "icon": "mirage_sm.webp"
  },
  "hero_viper": {
   "name": "Vyper",
@@ -499,23 +549,27 @@
     "name": "Screwjab Dagger",
     "particles": [
      "particles/abilities/viper/viper_debuffdagger_proj.vpcf"
-    ]
+    ],
+    "icon": "viper_debuffdagger.webp"
    },
    "ability_viper_venom": {
     "slot": "ESlot_Signature_2",
     "name": "Lethal Venom",
     "particles": [
      "particles/abilities/viper/viper_venom_tracer.vpcf"
-    ]
+    ],
+    "icon": "viper_venom.webp"
    },
    "ability_viper_petrifybola": {
     "slot": "ESlot_Signature_4",
     "name": "Petrifying Bola",
     "particles": [
      "particles/abilities/viper/viper_petrifybola_proj.vpcf"
-    ]
+    ],
+    "icon": "viper_petrifybola.webp"
    }
-  }
+  },
+  "icon": "kali_sm.webp"
  },
  "hero_magician": {
   "name": "Sinclair",
@@ -533,16 +587,19 @@
     "particles": [
      "particles/weapon_fx/magician/magician_tracer_clone.vpcf",
      "particles/weapon_fx/ghost/ghost_tracer.vpcf"
-    ]
+    ],
+    "icon": "magician_cloneturret.webp"
    },
    "ability_magician_copyult": {
     "slot": "ESlot_Signature_4",
     "name": "Audience Participation",
     "particles": [
      "particles/abilities/magician/magician_hex_projectile.vpcf"
-    ]
+    ],
+    "icon": "magician_copyult.webp"
    }
-  }
+  },
+  "icon": "magician_sm.webp"
  },
  "hero_vampirebat": {
   "name": "Mina",
@@ -559,16 +616,19 @@
     "name": "Rake",
     "particles": [
      "particles/abilities/vampirebat/vampirebat_dagger_proj.vpcf"
-    ]
+    ],
+    "icon": "vampirebat_rake.webp"
    },
    "ability_vampirebat_batswarm": {
     "slot": "ESlot_Signature_4",
     "name": "Nox Nostra",
     "particles": [
      "particles/abilities/vampirebat/vampirebat_batswarm_tracer.vpcf"
-    ]
+    ],
+    "icon": "vampirebat_nox_nostra.webp"
    }
-  }
+  },
+  "icon": "vampirebat_sm.webp"
  },
  "hero_drifter": {
   "name": "Drifter",
@@ -578,9 +638,11 @@
     "name": "Stalker's Mark",
     "particles": [
      "particles/abilities/drifter/drifter_stalkers_mark_projectile.vpcf"
-    ]
+    ],
+    "icon": "drifter_stalkersmark.webp"
    }
-  }
+  },
+  "icon": "drifter_sm.webp"
  },
  "hero_priest": {
   "name": "Venator",
@@ -597,16 +659,19 @@
     "name": "Consecrating Grenade",
     "particles": [
      "particles/abilities/priest/priest_flashbang_proj.vpcf"
-    ]
+    ],
+    "icon": "priest_grenade.webp"
    },
    "ability_priest_beartrap": {
     "slot": "ESlot_Signature_3",
     "name": "Hex-Lined Snap Trap",
     "particles": [
      "particles/abilities/priest/priest_snaptrap_projectile.vpcf"
-    ]
+    ],
+    "icon": "priest_trap.webp"
    }
-  }
+  },
+  "icon": "priest_sm.webp"
  },
  "hero_frank": {
   "name": "Victor",
@@ -623,9 +688,11 @@
     "name": "Pain Battery",
     "particles": [
      "particles/abilities/frank/frank_shock_projectile.vpcf"
-    ]
+    ],
+    "icon": "frank_pain_battery.webp"
    }
-  }
+  },
+  "icon": "frank_sm.webp"
  },
  "hero_bookworm": {
   "name": "Paige",
@@ -642,9 +709,11 @@
     "name": "Bookwyrm",
     "particles": [
      "particles/abilities/bookworm/bookworm_dragonfire_projectile.vpcf"
-    ]
+    ],
+    "icon": "bookworm_dragon.webp"
    }
-  }
+  },
+  "icon": "bookworm_sm.webp"
  },
  "hero_doorman": {
   "name": "The Doorman",
@@ -661,9 +730,11 @@
     "name": "Call Bell",
     "particles": [
      "particles/abilities/chrono/chrono_time_bomb_projectile.vpcf"
-    ]
+    ],
+    "icon": "doorman_bell.webp"
    }
-  }
+  },
+  "icon": "doorman_sm.webp"
  },
  "hero_punkgoat": {
   "name": "Billy",
@@ -675,7 +746,8 @@
      "particles/weapon_fx/punkgoat/punkgoat_tracer.vpcf"
     ]
    }
-  }
+  },
+  "icon": "punkgoat_sm.webp"
  },
  "hero_necro": {
   "name": "Graves",
@@ -686,16 +758,19 @@
     "particles": [
      "particles/abilities/necro/necro_haunting_skull_container_projectile.vpcf",
      "particles/abilities/necro/necro_haunting_skull_projectile.vpcf"
-    ]
+    ],
+    "icon": "necro_skull.webp"
    },
    "ability_necro_gravestone": {
     "slot": "ESlot_Signature_4",
     "name": "Borrowed Decree",
     "particles": [
      "particles/abilities/ghost/ghost_blood_bomb_projectile.vpcf"
-    ]
+    ],
+    "icon": "necro_gravestone.webp"
    }
-  }
+  },
+  "icon": "necro_sm.webp"
  },
  "hero_fencer": {
   "name": "Apollo",
@@ -705,9 +780,11 @@
     "name": "Riposte",
     "particles": [
      "particles/weapon_fx/reactive_armor_tracer.vpcf"
-    ]
+    ],
+    "icon": "fencer_riposte.webp"
    }
-  }
+  },
+  "icon": "fencer_sm.webp"
  },
  "hero_deadpack": {
   "name": "Deadman Danny",
@@ -720,7 +797,8 @@
      "particles/weapon_fx/airheart/airheart_charged_shot_proj.vpcf"
     ]
    }
-  }
+  },
+  "icon": "deadpack_sm.webp"
  },
  "hero_familiar": {
   "name": "Rem",
@@ -737,23 +815,27 @@
     "name": "Pillow Toss",
     "particles": [
      "particles/abilities/familiar/familiar_pillow_projectile.vpcf"
-    ]
+    ],
+    "icon": "familiar_pillow.webp"
    },
    "ability_familiar_helpinghands": {
     "slot": "ESlot_Signature_3",
     "name": "Lil Helpers",
     "particles": [
      "particles/abilities/familiar/familiar_helpinghand_cast_projectile.vpcf"
-    ]
+    ],
+    "icon": "familiar_helpers.webp"
    },
    "ability_familiar_ability01": {
     "slot": "ESlot_Signature_4",
     "name": "Naptime",
     "particles": [
      "particles/upgrades/silence_wave_projectile.vpcf"
-    ]
+    ],
+    "icon": "familiar_sleep.webp"
    }
-  }
+  },
+  "icon": "familiar_sm.webp"
  },
  "hero_werewolf": {
   "name": "Silver",
@@ -770,9 +852,11 @@
     "name": "Entangling Bola",
     "particles": [
      "particles/abilities/werewolf/werewolf_bolo_projectile.vpcf"
-    ]
+    ],
+    "icon": "werewolf_bola.webp"
    }
-  }
+  },
+  "icon": "werewolf_sm.webp"
  },
  "hero_unicorn": {
   "name": "Celeste",
@@ -789,16 +873,19 @@
     "name": "Light Eater",
     "particles": [
      "particles/abilities/unicorn/unicorn_lighteater_projectile.vpcf"
-    ]
+    ],
+    "icon": "unicorn_flare.webp"
    },
    "ability_unicorn_dazzlingorb": {
     "slot": "ESlot_Signature_4",
     "name": "Shining Wonder",
     "particles": [
      "particles/abilities/unicorn/unicorn_ball_projectile.vpcf"
-    ]
+    ],
+    "icon": "unicorn_orb.webp"
    }
-  }
+  },
+  "icon": "unicorn_sm.webp"
  },
  "hero_ratking": {
   "name": "Rat King",
@@ -816,16 +903,19 @@
     "particles": [
      "particles/weapon_fx/ratking/ratking_tracer.vpcf",
      "particles/abilities/ratking/ratking_scrap_grenade_clock_projectile.vpcf"
-    ]
+    ],
+    "icon": "ratking_grenade.webp"
    },
    "ability_ratking_ratnibble": {
     "slot": "ESlot_Signature_2",
     "name": "Rat Swarm",
     "particles": [
      "particles/abilities/ratking/ratking_nibble_projectile.vpcf"
-    ]
+    ],
+    "icon": "ratking_swarm.webp"
    }
-  }
+  },
+  "icon": "ratking_sm.webp"
  },
  "hero_chessmaster": {
   "name": "Solomon",
@@ -843,23 +933,27 @@
     "particles": [
      "particles/weapon_fx/chessmaster/chessmaster_bishop_tracer.vpcf",
      "particles/abilities/chessmaster/chessmaster_bishop_cast_projectile.vpcf"
-    ]
+    ],
+    "icon": "chessmaster_bishop.webp"
    },
    "ability_chessmaster_forkpiece": {
     "slot": "ESlot_Signature_3",
     "name": "Rook Battery",
     "particles": [
      "particles/abilities/chessmaster/chessmaster_knight_projectile.vpcf"
-    ]
+    ],
+    "icon": "chessmaster_rook.webp"
    },
    "ability_chessmaster_queen": {
     "slot": "ESlot_Signature_4",
     "name": "Develop Queen",
     "particles": [
      "particles/abilities/chessmaster/chessmaster_knight_projectile.vpcf"
-    ]
+    ],
+    "icon": "chessmaster_queen.webp"
    }
-  }
+  },
+  "icon": "chessmaster_sm.webp"
  },
  "hero_nurse": {
   "name": "Nurse Harrow",
@@ -876,8 +970,10 @@
     "name": "Leech Therapy",
     "particles": [
      "particles/abilities/nurse/nurse_leech_jar_projectile.vpcf"
-    ]
+    ],
+    "icon": "leech.webp"
    }
-  }
+  },
+  "icon": "nurse_sm.webp"
  }
 }

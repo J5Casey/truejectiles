@@ -91,6 +91,9 @@ input[type=search]:focus { outline: none; border-color: var(--gold); }
 }
 #heroList li button:hover { background: var(--sel); padding-left: 14px; }
 #heroList li button.active { background: var(--gold); color: var(--gold-ink); font-weight: 700; }
+#heroList li button .hero-name { flex: 1; }
+.hero-icon { width: 26px; height: 26px; margin-right: 10px; border-radius: 50%; object-fit: cover; background: var(--well); box-shadow: 0 0 0 1px var(--line); flex: none; }
+#heroList li button.active .hero-icon { box-shadow: 0 0 0 2px var(--gold-ink); }
 .badge { font-size: 11px; font-weight: 700; background: var(--gold); color: var(--gold-ink); border-radius: 999px; padding: 1px 7px; }
 .active .badge { background: var(--gold-ink); color: var(--gold); }
 
@@ -112,7 +115,15 @@ input[type=search]:focus { outline: none; border-color: var(--gold); }
 }
 .swatch:hover { transform: scale(1.06); }
 .swatch img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.swatch.empty { background: var(--well); border-style: dashed; }
+.swatch.empty { display: grid; place-items: center; border: 0; background: none; cursor: default; }
+.swatch.empty:hover { transform: none; }
+.swatch { position: relative; overflow: visible; }
+.swatch > img:not(.ab-badge):not(.ab-icon) { border-radius: 9px; }
+.swatch .ab-icon { width: 34px; height: 34px; object-fit: contain; opacity: .8; }
+.swatch .ab-badge { position: absolute; right: -6px; bottom: -6px; width: 22px !important; height: 22px !important; padding: 3px; border-radius: 50%; background: var(--panel-solid); box-shadow: 0 0 0 1px var(--gold); object-fit: contain; }
+/* a plain bullet streak: "this one still uses the game's effect" */
+.tracer { width: 34px; height: 4px; border-radius: 2px; transform: rotate(-28deg); opacity: .55;
+  background: linear-gradient(90deg, transparent, rgba(241, 231, 208, .35) 60%, var(--ink)); box-shadow: 0 0 6px rgba(241, 231, 208, .25); }
 
 /* brush */
 .field { display: block; margin-bottom: 18px; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--dim); }

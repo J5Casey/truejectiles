@@ -25,12 +25,17 @@ const imageById = (id) => state.images.find((i) => i.id === id);
 const brushImage = () => imageById(state.brush.imageId);
 
 // ── catalog ─────────────────────────────────────────────────────────────
+// icons are extracted from the game files into data/icons/ (see tools/extract_icons.py)
+const iconUrl = (name) => (typeof name === "string" && /^[a-z0-9_]+\.webp$/i.test(name) ? `data/icons/${name}` : null);
+const icon = (name, className) => { const url = iconUrl(name); return url ? el("img", { src: url, alt: "", className, loading: "lazy" }) : null; };
+
 function projectilesOf(heroKey) {
   const rows = [];
   for (const ab of Object.values(state.catalog[heroKey].abilities))
     ab.particles.forEach((path, i) => rows.push({
       path, label: ab.name + (ab.particles.length > 1 ? ` (${i + 1})` : ""),
       file: path.split("/").pop().replace(".vpcf", ""),
+      icon: iconUrl(ab.icon),
     }));
   return rows;
 }
@@ -138,7 +143,8 @@ function renderHeroes() {
     .filter(([, h]) => !filter || h.name.toLowerCase().includes(filter))
     .map(([key, hero]) => {
       const n = projectilesOf(key).filter((p) => state.assign.has(p.path)).length;
-      const b = el("button", { type: "button", className: key === state.hero ? "active" : "", onclick: () => { state.hero = key; render(); } }, hero.name);
+      const b = el("button", { type: "button", className: key === state.hero ? "active" : "", onclick: () => { state.hero = key; render(); } },
+        ...[icon(hero.icon, "hero-icon"), el("span", { className: "hero-name", textContent: hero.name })].filter(Boolean));
       if (n) b.append(el("span", { className: "badge", textContent: n }));
       return el("li", {}, b);
     }));
@@ -152,12 +158,15 @@ function renderProjectiles() {
   $("projList").replaceChildren(...projectilesOf(state.hero).map((p) => {
     const a = state.assign.get(p.path);
     const img = a && imageById(a.imageId);
-    const swatch = el("button", {
-      type: "button", className: "swatch" + (a ? "" : " empty"),
-      title: a ? "Load this look into the brush" : "Game default",
-      onclick: () => pickUp(p.path), disabled: !a,
-    });
+    // painted rows get a clickable thumbnail; default rows just show a plain tracer streak
+    // painted: the image (click to load it into the brush) with the ability icon as a corner badge.
+    // default: the ability's own icon, or a plain bullet streak for guns.
+    const abIcon = p.icon ? el("img", { src: p.icon, alt: "", className: "ab-icon" }) : null;
+    const swatch = a
+      ? el("button", { type: "button", className: "swatch", title: "Load this look into the brush", onclick: () => pickUp(p.path) })
+      : el("div", { className: "swatch empty", title: "Game default effect" }, abIcon ?? el("span", { className: "tracer" }));
     if (img) swatch.append(el("img", { src: img.url, alt: img.name }));
+    if (a && abIcon) { abIcon.className = "ab-badge"; swatch.append(abIcon); }
     const info = el("div", { className: "info" }, el("span", { className: "name", textContent: p.label }),
       el("span", { className: "sub", textContent: a ? `${img?.name ?? "?"} · ${QUALITY_STEPS[a.quality]}px · ${a.size} units` : "game default" }));
     const apply = el("button", { type: "button", className: "accent", textContent: "Apply", onclick: () => paint([p.path]) });
@@ -339,14 +348,15 @@ async function init() {
   $("preset").onchange = async (e) => {
     const name = e.target.value;
     e.target.value = "";
-    if (!["normal", "big", "huge"].includes(name)) return;
-    if (state.assign.size && !confirm("Replace your current setup with the " + name + " preset?")) return;
+    if (!/^(normal|big|huge)-(transparent|white)$/.test(name)) return;
+    const label = name.replace("-", ", ");
+    if (state.assign.size && !confirm(`Replace your current setup with the ${label} preset?`)) return;
     try {
       const r = await fetch(`data/presets/${name}.json`);
       if (!r.ok) throw new Error(r.status);
       await restore(await r.json());
       autosave();
-      $("status").textContent = `Loaded the ${name} preset: smaller Trues for guns, bigger for abilities.`;
+      $("status").textContent = `Loaded the ${label} preset: smaller Trues for guns, bigger for abilities.`;
     } catch (err) { $("status").textContent = "Couldn't load that preset: " + err.message; }
   };
   $("loadCfg").onchange = async (e) => {

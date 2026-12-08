@@ -36,6 +36,10 @@ SKIP = {
 }
 SKIP_NAME = ("_preview.vpcf", "trail_")
 
+# panorama image paths, e.g. file://{images}/hud/abilities/wraith_lift.psd
+ICON = re.compile(r'm_strAbilityImage = panorama:"file://\{images\}/([^"]+)"')
+HERO_ICON = re.compile(r'm_strIconImageSmall = panorama:"file://\{images\}/([^"]+)"')
+
 def projectiles(body):
     found = []
     for key, path in KEYS.findall(body):
@@ -59,7 +63,12 @@ for hero, body in heroes.items():
         if parts:
             label = "Gun" if slot == "ESlot_Weapon_Primary" else names.get(ab, "Alt fire" if ab.startswith("citadel_weapon_") else ab)
             entry[ab] = {"slot": slot, "name": label, "particles": parts}
-    if entry: catalog[hero] = {"name": names.get(hero + ":n", hero), "abilities": entry}
+            icon = ICON.search(abilities.get(ab, ""))
+            if icon and not slot.startswith("ESlot_Weapon_"): entry[ab]["icon"] = icon.group(1)
+    if entry:
+        catalog[hero] = {"name": names.get(hero + ":n", hero), "abilities": entry}
+        icon = HERO_ICON.search(body)
+        if icon: catalog[hero]["icon"] = icon.group(1)
 
 out = Path(__file__).parent / "catalog.json"
 out.write_text(json.dumps(catalog, indent=1))
