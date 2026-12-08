@@ -55,3 +55,4 @@ footer .hint, #status { grid-column: 1 / -1; margin: 0; }
 .sub-field { display: block; margin-top: 10px; }
 .sub-field output { float: right; color: var(--ink); }
 .images button, #previewCanvas { background: repeating-conic-gradient(#2a2a2a 0 25%, #3a3a3a 0 50%) 0 0 / 12px 12px; }
+[hidden] { display: none !important; }
