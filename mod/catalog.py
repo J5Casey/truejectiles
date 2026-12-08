@@ -20,6 +20,12 @@ def blocks(text):
     if name: out[name] = "\n".join(buf)
     return out
 
+LOC = Path.home() / ".local/share/Steam/steamapps/common/Deadlock/game/citadel/resource/localization"
+names = {}
+for f in [LOC / "citadel_gc/citadel_gc_english.txt", LOC / "citadel_heroes/citadel_heroes_english.txt", LOC / "citadel_gc_hero_names/citadel_gc_hero_names_english.txt"]:
+    for k, v in re.findall(r'^\s*"([^"]+)"\s+"([^"]*)"', f.read_text(errors="ignore"), re.M):
+        names.setdefault(k, v)
+
 abilities = blocks((EX / "abilities.vdata").read_text())
 heroes = blocks((EX / "heroes.vdata").read_text())
 
@@ -34,15 +40,18 @@ def projectiles(body):
 catalog = {}
 for hero, body in heroes.items():
     if not hero.startswith("hero_") or "m_bPlayerSelectable = false" in body: continue
+    if hero in ("hero_base", "hero_targetdummy") or "m_bDisabled = true" in body or "m_bInDevelopment = true" in body: continue
     bound = dict(re.findall(r"(ESlot_[A-Za-z_0-9]+) = \"([^\"]+)\"", body))
     entry = {}
     for slot, ab in bound.items():
         if slot.startswith("ESlot_Ability_") and slot[14:] in ("Mantle","Jump","Slide","ZipLine","ZipLineBoost","ClimbRope","Innate1","Innate2","Innate3","Held","Teleport"): continue
         parts = projectiles(abilities.get(ab, ""))
-        if parts: entry[ab] = {"slot": slot, "particles": parts}
-    if entry: catalog[hero] = entry
+        if parts:
+            label = "Gun" if slot == "ESlot_Weapon_Primary" else names.get(ab, "Alt fire" if ab.startswith("citadel_weapon_") else ab)
+            entry[ab] = {"slot": slot, "name": label, "particles": parts}
+    if entry: catalog[hero] = {"name": names.get(hero + ":n", hero), "abilities": entry}
 
 out = Path(__file__).parent / "catalog.json"
 out.write_text(json.dumps(catalog, indent=1))
-n = sum(len(p["particles"]) for h in catalog.values() for p in h.values())
-print(f"{len(catalog)} heroes, {sum(len(h) for h in catalog.values())} abilities, {n} particle refs -> {out}")
+n = sum(len(p["particles"]) for h in catalog.values() for p in h["abilities"].values())
+print(f"{len(catalog)} heroes, {sum(len(h["abilities"]) for h in catalog.values())} abilities, {n} particle refs -> {out}")
