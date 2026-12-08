@@ -29,12 +29,22 @@ for f in [LOC / "citadel_gc/citadel_gc_english.txt", LOC / "citadel_heroes/citad
 abilities = blocks((EX / "abilities.vdata").read_text())
 heroes = blocks((EX / "heroes.vdata").read_text())
 
+# Not real projectiles, or generic effects shared across the game (items, NPCs): leave them alone.
+SKIP = {
+    "particles/weapon_fx/default_tracer.vpcf",
+    "particles/weapon_fx/empty_tracer.vpcf",
+}
+SKIP_NAME = ("_preview.vpcf", "trail_")
+
 def projectiles(body):
     found = []
     for key, path in KEYS.findall(body):
         # m_particle only counts inside a projectile info block
         if key == "m_particle" and "citadel_projectile" not in body: continue
-        if path and path not in found: found.append(path)
+        if not path or path in found or path in SKIP: continue
+        name = path.rsplit("/", 1)[-1]
+        if name.endswith(SKIP_NAME[0]) or name.startswith(SKIP_NAME[1]): continue
+        found.append(path)
     return found
 
 catalog = {}

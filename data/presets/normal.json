@@ -1,0 +1,495 @@
+{
+"app": "truejectiles",
+"version": 1,
+"brush": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"images": [
+{
+"id": "freeman",
+"bg": {
+"mode": "solid",
+"tol": 40
+}
+}
+],
+"assign": {
+"particles/abilities/archer/archer_charged_shot_proj.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/astro/astro_lasso_proj.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/astro/astro_trick_shot_fired_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/bebop/bebop_hook_bullet.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/bookworm/bookworm_dragonfire_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/chessmaster/chessmaster_bishop_cast_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/chessmaster/chessmaster_knight_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/chrono/chrono_swap_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/chrono/chrono_time_bomb_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/chrono/chrono_time_carbine_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/drifter/drifter_stalkers_mark_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/familiar/familiar_helpinghand_cast_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/familiar/familiar_pillow_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/frank/frank_shock_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/ghost/ghost_blood_bomb_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/ghost/ghost_blood_shard_dagger.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/gigawatt/gigawatt_lightning_ball.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/haze/haze_sleep_dagger_proj.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/hornet/hornet_chain_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/hornet/hornet_dagger.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/inferno/inferno_napalm_tracking_proj.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/kelvin/kelvin_ice_grenade_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/magician/magician_hex_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/mcginnis/mcginnis_sentry_deploy_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/mirage/mirage_flying_beetle_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/nano/nano_cluster_grenade.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/necro/necro_haunting_skull_container_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/necro/necro_haunting_skull_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/nurse/nurse_leech_jar_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/pocket/pocket_barrage_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/priest/priest_flashbang_proj.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/priest/priest_snaptrap_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/ratking/ratking_nibble_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/ratking/ratking_scrap_grenade_clock_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/shiv/shiv_thrown_shiv.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/tengu/tengu_airlift_bomb_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/tengu/tengu_stone_squall_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/unicorn/unicorn_ball_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/unicorn/unicorn_lighteater_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/vampirebat/vampirebat_batswarm_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/vampirebat/vampirebat_dagger_proj.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/viper/viper_debuffdagger_proj.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/viper/viper_petrifybola_proj.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/viper/viper_venom_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/viscous/viscous_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/abilities/warden/warden_flask_grenade_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/werewolf/werewolf_bolo_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/wraith/wraith_psychic_lift_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/abilities/yamato/yamato_explosive_dart_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/upgrades/silence_wave_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/weapon_fx/airheart/airheart_charged_shot_proj.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/airheart/airheart_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/archer/archer_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/astro/astro_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/bookworm/bookworm_base_attack_v2.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/bull/bull_shotgun_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/chessmaster/chessmaster_bishop_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/weapon_fx/chessmaster/chessmaster_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/chrono/chrono_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/digger/digger_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/doorman/doorman_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/dynamo/dynamo_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/electric_bullets_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/weapon_fx/familiar/familiar_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/frank/frank_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/ghost/ghost_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/gigawatt/gigawatt_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/haze/haze_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/hornet/hornet_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/inferno/inferno_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/kelvin/kelvin_bullet_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/lash/lash_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/magician/magician_tracer_clone.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/weapon_fx/magician/magician_tracer_wand.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/mcginnis/mcginnis_sentry_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/weapon_fx/mcginnis/mcginnis_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/mirage/mirage_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/nano/nano_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/nurse/nurse_projectile.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/pocket/pocket_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/priest/priest_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/punkgoat/punkgoat_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/ratking/ratking_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/reactive_armor_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 24
+},
+"particles/weapon_fx/shiv/shiv_shotgun_alt_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/shiv/shiv_shotgun_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/tengu/tengu_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/unicorn/unicorn_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/vampirebat/vampirebat_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/viper/viper_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/viscous/viscous_projectile_alt.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/warden/warden_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/werewolf/werewolf_shotgun_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/wraith/wraith_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+},
+"particles/weapon_fx/yamato/yamato_tracer.vpcf": {
+"imageId": "freeman",
+"quality": 8,
+"size": 10
+}
+}
+}

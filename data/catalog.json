@@ -252,26 +252,11 @@
  "hero_bebop": {
   "name": "Bebop",
   "abilities": {
-   "citadel_weapon_bebop_set": {
-    "slot": "ESlot_Weapon_Primary",
-    "name": "Gun",
-    "particles": [
-     "particles/weapon_fx/empty_tracer.vpcf"
-    ]
-   },
-   "citadel_ability_sticky_bomb": {
-    "slot": "ESlot_Signature_2",
-    "name": "Sticky Bomb",
-    "particles": [
-     "particles/abilities/bebop/bebop_sticky_bomb_preview.vpcf"
-    ]
-   },
    "citadel_ability_hook": {
     "slot": "ESlot_Signature_3",
     "name": "Grapple Arm",
     "particles": [
-     "particles/abilities/bebop/bebop_hook_bullet.vpcf",
-     "particles/weapon_fx/trail_grapple.vpcf"
+     "particles/abilities/bebop/bebop_hook_bullet.vpcf"
     ]
    }
   }
@@ -542,26 +527,12 @@
      "particles/weapon_fx/magician/magician_tracer_wand.vpcf"
     ]
    },
-   "ability_magician_magicbolt": {
-    "slot": "ESlot_Signature_1",
-    "name": "Vexing Bolt",
-    "particles": [
-     "particles/weapon_fx/default_tracer.vpcf"
-    ]
-   },
    "ability_magician_cloneturret": {
     "slot": "ESlot_Signature_2",
     "name": "Spectral Assistant",
     "particles": [
      "particles/weapon_fx/magician/magician_tracer_clone.vpcf",
      "particles/weapon_fx/ghost/ghost_tracer.vpcf"
-    ]
-   },
-   "ability_magician_animalhexarea": {
-    "slot": "ESlot_Signature_3",
-    "name": "Rabbit Hex",
-    "particles": [
-     "particles/weapon_fx/default_tracer.vpcf"
     ]
    },
    "ability_magician_copyult": {
@@ -626,13 +597,6 @@
     "name": "Consecrating Grenade",
     "particles": [
      "particles/abilities/priest/priest_flashbang_proj.vpcf"
-    ]
-   },
-   "ability_priest_knockback": {
-    "slot": "ESlot_Signature_2",
-    "name": "Gutshot",
-    "particles": [
-     "particles/weapon_fx/default_tracer.vpcf"
     ]
    },
    "ability_priest_beartrap": {
@@ -709,13 +673,6 @@
     "name": "Gun",
     "particles": [
      "particles/weapon_fx/punkgoat/punkgoat_tracer.vpcf"
-    ]
-   },
-   "ability_punkgoat_tether": {
-    "slot": "ESlot_Signature_4",
-    "name": "Chain Gang",
-    "particles": [
-     "particles/weapon_fx/default_tracer.vpcf"
     ]
    }
   }

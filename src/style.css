@@ -57,6 +57,7 @@ footer .hint, #status { grid-column: 1 / -1; margin: 0; }
 
 .config-actions { display: flex; gap: 8px; }
 .config-actions button, .btn, .x { background: var(--bg); color: var(--ink); border: 1px solid var(--line); padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 14px; }
+.config-actions select { background: var(--bg); color: var(--ink); border: 1px solid var(--line); padding: 6px 8px; border-radius: 4px; font-size: 14px; cursor: pointer; }
 .btn input { display: none; }
 .danger { color: #e88 !important; border-color: #6a3434 !important; }
 .accent { background: var(--gold) !important; color: var(--gold-ink) !important; border: 0 !important; font-weight: 600; padding: 6px 12px; border-radius: 4px; cursor: pointer; }

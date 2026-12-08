@@ -322,6 +322,19 @@ async function init() {
     const a = el("a", { href: URL.createObjectURL(blob), download: "my.truejectiles.json" });
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   };
+  $("preset").onchange = async (e) => {
+    const name = e.target.value;
+    e.target.value = "";
+    if (!["normal", "big", "huge"].includes(name)) return;
+    if (state.assign.size && !confirm("Replace your current setup with the " + name + " preset?")) return;
+    try {
+      const r = await fetch(`data/presets/${name}.json`);
+      if (!r.ok) throw new Error(r.status);
+      await restore(await r.json());
+      autosave();
+      $("status").textContent = `Loaded the ${name} preset: smaller Trues for guns, bigger for abilities.`;
+    } catch (err) { $("status").textContent = "Couldn't load that preset: " + err.message; }
+  };
   $("loadCfg").onchange = async (e) => {
     const f = e.target.files[0];
     e.target.value = "";

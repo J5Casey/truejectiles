@@ -15,6 +15,12 @@
     <p class="tag">Turn Deadlock projectiles into any image. Everything happens in your browser: your images are never uploaded anywhere.</p>
   </div>
   <div class="config-actions">
+    <select id="preset" aria-label="Start from a preset">
+      <option value="">Start from preset…</option>
+      <option value="normal">Normal (the GameBanana default)</option>
+      <option value="big">Big</option>
+      <option value="huge">Huge</option>
+    </select>
     <button id="saveCfg" type="button">Save config</button>
     <label class="btn">Load config<input id="loadCfg" type="file" accept=".json,application/json"></label>
     <button id="clearAll" type="button" class="danger">Clear all</button>
