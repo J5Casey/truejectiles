@@ -1,4 +1,5 @@
 import { buildMod } from "./build.js";
+import { removeSolidBackground, capSize } from "./bg.js";
 
 const $ = (id) => document.getElementById(id);
 const QUALITY_STEPS = Array.from({ length: 12 }, (_, k) => 2 ** k); // 1px .. 2048px
@@ -12,7 +13,8 @@ const sliderFromSize = (s) => Math.round((1000 * Math.log(s / SIZE_MIN)) / Math.
 const state = {
   catalog: null,
   hero: null,
-  images: [], // {id, name, bitmap, url}
+  images: [], // {id, name, original, bitmap, url, bg: {mode, tol}}
+  activeImage: "freeman",
   config: new Map(), // particle path -> {on, imageId, quality, size}
   selected: new Set(),
 };
@@ -29,11 +31,38 @@ function projectilesOf(heroKey) {
   return rows;
 }
 
-async function loadImage(id, name, blob) {
-  const bitmap = await createImageBitmap(blob);
-  const url = URL.createObjectURL(blob);
-  state.images.push({ id, name, bitmap, url });
-  renderImages();
+async function loadImage(id, name, blob, bg = { mode: "keep", tol: 40 }) {
+  const original = await capSize(await createImageBitmap(blob));
+  const img = { id, name, original, bitmap: original, url: "", bg };
+  state.images.push(img);
+  await applyBackground(img);
+}
+
+const currentImage = () => state.images.find((i) => i.id === (firstSelectedConfig()?.imageId ?? state.activeImage));
+
+// Re-derive an image's working bitmap from its original + background setting.
+let bgJob = 0;
+async function applyBackground(img) {
+  const job = ++bgJob;
+  const { mode, tol } = img.bg;
+  try {
+    if (mode === "solid") img.bitmap = await removeSolidBackground(img.original, tol);
+    else if (mode === "smart") {
+      $("bgStatus").textContent = "Loading the cut-out model (first time only)…";
+      const { removeBackgroundSmart } = await import("./smartbg.js");
+      const out = await removeBackgroundSmart(img.original, (m) => ($("bgStatus").textContent = m));
+      if (job === bgJob) img.bitmap = out;
+    } else img.bitmap = img.original;
+    $("bgStatus").textContent = "";
+  } catch (err) {
+    console.error(err);
+    img.bg.mode = "keep"; img.bitmap = img.original;
+    $("bgStatus").textContent = "Smart removal isn't available: " + err.message;
+  }
+  const thumb = scaleImage(img.bitmap, 128);
+  if (img.url) URL.revokeObjectURL(img.url);
+  img.url = URL.createObjectURL(await thumb.convertToBlob());
+  render();
 }
 
 function renderHeroes() {
@@ -86,7 +115,7 @@ function renderProjectiles() {
 function renderImages() {
   const box = $("imageList");
   box.replaceChildren();
-  const current = firstSelectedConfig()?.imageId ?? DEFAULTS.imageId;
+  const current = currentImage()?.id;
   for (const img of state.images) {
     const b = document.createElement("button");
     b.type = "button";
@@ -94,7 +123,7 @@ function renderImages() {
     b.className = img.id === current ? "active" : "";
     const el = document.createElement("img"); el.src = img.url; el.alt = img.name;
     b.append(el);
-    b.onclick = () => applyToSelected({ imageId: img.id });
+    b.onclick = () => { state.activeImage = img.id; applyToSelected({ imageId: img.id }); };
     box.append(b);
   }
 }
@@ -114,7 +143,18 @@ function renderSettings() {
   $("size").value = sliderFromSize(cfg.size);
   $("sizeOut").textContent = `${cfg.size} units`;
   renderImages();
+  renderBackground();
   drawPreview(cfg);
+}
+
+function renderBackground() {
+  const img = currentImage();
+  if (!img) return;
+  $("bgLabel").textContent = img.name;
+  for (const b of document.querySelectorAll("#bgModes button")) b.className = b.dataset.mode === img.bg.mode ? "active" : "";
+  $("tolField").hidden = img.bg.mode !== "solid";
+  $("tol").value = img.bg.tol;
+  $("tolOut").textContent = img.bg.tol;
 }
 
 function drawPreview(cfg) {
@@ -172,7 +212,14 @@ async function init() {
   for (const hero of Object.keys(state.catalog))
     for (const p of projectilesOf(hero)) state.config.set(p.path, { ...DEFAULTS });
   state.hero = Object.entries(state.catalog).sort((a, b) => a[1].name.localeCompare(b[1].name))[0][0];
-  await loadImage("freeman", "True...", await (await fetch("data/true.png")).blob());
+  await loadImage("freeman", "True...", await (await fetch("data/true.png")).blob(), { mode: "solid", tol: 40 });
+  for (const b of document.querySelectorAll("#bgModes button"))
+    b.onclick = () => { const img = currentImage(); img.bg.mode = b.dataset.mode; applyBackground(img); };
+  let tolTimer;
+  $("tol").oninput = (e) => {
+    const img = currentImage(); img.bg.tol = +e.target.value; $("tolOut").textContent = img.bg.tol;
+    clearTimeout(tolTimer); tolTimer = setTimeout(() => applyBackground(img), 150);
+  };
 
   $("heroFilter").oninput = renderHeroes;
   $("selAllHero").onclick = () => { projectilesOf(state.hero).forEach((p) => state.selected.add(p.path)); render(); };
@@ -190,6 +237,7 @@ async function init() {
     try {
       const id = "img" + state.images.length;
       await loadImage(id, f.name, f);
+      state.activeImage = id;
       if (state.selected.size) applyToSelected({ imageId: id });
     } catch { $("status").textContent = "Couldn't read that image."; }
     e.target.value = "";

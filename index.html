@@ -43,6 +43,18 @@
       <label class="upload">+ Add your own image<input id="upload" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
     </label>
 
+    <div class="field">Background <output id="bgLabel"></output>
+      <div id="bgModes" class="seg">
+        <button type="button" data-mode="keep">Keep</button>
+        <button type="button" data-mode="solid">Remove solid</button>
+        <button type="button" data-mode="smart">Remove (smart)</button>
+      </div>
+      <label id="tolField" class="sub-field">Tolerance <output id="tolOut"></output>
+        <input id="tol" type="range" min="1" max="160" step="1">
+      </label>
+      <p id="bgStatus" class="hint"></p>
+    </div>
+
     <label class="field">Image quality <output id="qualityOut"></output>
       <input id="quality" type="range" min="0" max="11" step="1">
     </label>

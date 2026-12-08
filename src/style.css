@@ -48,3 +48,10 @@ footer .hint, #status { grid-column: 1 / -1; margin: 0; }
 .primary:disabled { opacity: .5; cursor: wait; }
 #status { color: var(--gold); font-size: 13px; }
 @media (max-width: 900px) { main { grid-template-columns: 1fr; } section { max-height: none; } }
+.seg { display: flex; margin-top: 8px; }
+.seg button { flex: 1; background: var(--bg); color: var(--ink); border: 1px solid var(--line); padding: 6px 4px; cursor: pointer; font-size: 12px; }
+.seg button:first-child { border-radius: 4px 0 0 4px; } .seg button:last-child { border-radius: 0 4px 4px 0; }
+.seg button.active { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
+.sub-field { display: block; margin-top: 10px; }
+.sub-field output { float: right; color: var(--ink); }
+.images button, #previewCanvas { background: repeating-conic-gradient(#2a2a2a 0 25%, #3a3a3a 0 50%) 0 0 / 12px 12px; }
