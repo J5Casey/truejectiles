@@ -253,10 +253,10 @@ async function init() {
       const vpk = await buildMod(jobs, rasterize, (msg) => ($("status").textContent = msg));
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([vpk], { type: "application/octet-stream" }));
-      a.download = "deadlock-image.vpk";
+      a.download = "truejectiles.vpk";
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-      $("status").textContent = `Built deadlock-image.vpk (${(vpk.length / 1048576).toFixed(1)} MB).`;
+      $("status").textContent = `Built truejectiles.vpk (${(vpk.length / 1048576).toFixed(1)} MB).`;
     } catch (err) {
       $("status").textContent = "Build failed: " + err.message;
       console.error(err);

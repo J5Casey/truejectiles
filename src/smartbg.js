@@ -3,8 +3,8 @@
 // Model:   ISNet "general use" (DIS, Xuebin Qin et al.), dynamic int8 ONNX, ~46 MB.
 //          Weights/architecture Apache-2.0 (github.com/xuebinqin/DIS); ONNX export via rembg (MIT);
 //          int8 build from huggingface.co/Ko033/isnet-general-use-onnx (Apache-2.0).
-// Runtime: onnxruntime-web 1.22.0 WASM build, MIT (Microsoft). Vendored in forge/vendor/ort/.
-//          See forge/vendor/LICENSES.md.
+// Runtime: onnxruntime-web 1.22.0 WASM build, MIT (Microsoft). Vendored in truejectiles/vendor/ort/.
+//          See truejectiles/vendor/LICENSES.md.
 //
 // CSP additions needed (everything else is 'self'):
 //   script-src 'self' 'wasm-unsafe-eval'

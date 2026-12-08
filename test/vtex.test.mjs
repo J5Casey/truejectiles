@@ -1,5 +1,5 @@
 // Round-trip test: encode -> Source2Viewer-CLI decode to PNG -> compare pixels.
-// Run: node forge/test/vtex.test.mjs
+// Run: node truejectiles/test/vtex.test.mjs
 import { encodeVtex } from '../src/vtex.js';
 import { inflateSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
@@ -88,7 +88,7 @@ try {
   const r = new Uint8Array(64 * 16 * 4).map((_, i) => (i * 37 + (i >> 5)) & 255);
   roundTrip('64x16', r, 64, 16);
 
-  const big = decodePng(readFileSync(join(root, 'mods/true-projectiles/src/true.png')));
+  const big = decodePng(readFileSync(join(root, 'mods/truejectiles/src/true.png')));
   console.log(`true.png ${big.w}x${big.h}`);
   roundTrip('true1024', resizeBox(big.data, big.w, big.h, 1024, 1024), 1024, 1024);
 

@@ -1,4 +1,4 @@
-// Run: node --test forge/test/   (needs tools/s2v/Source2Viewer-CLI and the Deadlock install for the originals)
+// Run: node --test truejectiles/test/   (needs tools/s2v/Source2Viewer-CLI and the Deadlock install for the originals)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -98,7 +98,7 @@ test('minimal single sprite following CP0 decompiles cleanly', () => {
     }],
   };
   const dir = path.join(work, 'sprite');
-  const rel = 'particles/forge/sprite_test.vpcf';
+  const rel = 'particles/truejectiles/sprite_test.vpcf';
   fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
   fs.writeFileSync(path.join(dir, rel + '_c'), encodeVpcf(particle, { name: rel }));
   const text = decompile(dir, path.join(work, 'sprite-d'), [rel])[rel];

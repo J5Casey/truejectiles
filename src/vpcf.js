@@ -84,7 +84,7 @@ function editInfo(sourceName) {
  * @param {object} kv3Object  value tree using kv3.js wrappers (root has _class = "CParticleSystemDefinition")
  * @param {{name?: string, format?: string, compression?: 'none'|'lz4', editInfo?: boolean}} [opts]
  *   format: FORMATS key or guid of the vpcf schema version (default vpcf61); shipped files use vpcf61..vpcf66
- *   name: source path stored in the edit info block (default particles/forge/generated.vpcf)
+ *   name: source path stored in the edit info block (default particles/truejectiles/generated.vpcf)
  * @returns {Uint8Array}
  */
 export function encodeVpcf(kv3Object, opts = {}) {
@@ -94,7 +94,7 @@ export function encodeVpcf(kv3Object, opts = {}) {
   const blocks = [];
   if (names.length) blocks.push(['RERL', encodeRERL(names)]);
   if (opts.editInfo !== false) {
-    blocks.push(['RED2', encodeKV3(editInfo(opts.name || 'particles/forge/generated.vpcf'), { format: 'generic', compression })]);
+    blocks.push(['RED2', encodeKV3(editInfo(opts.name || 'particles/truejectiles/generated.vpcf'), { format: 'generic', compression })]);
   }
   blocks.push(['DATA', encodeKV3(kv3Object, { format: opts.format || 'vpcf61', compression })]);
 

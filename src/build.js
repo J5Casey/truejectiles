@@ -40,7 +40,7 @@ export async function buildMod(jobs, rasterize, progress = () => {}) {
     if (!textures.has(key)) {
       progress(`Making texture ${textures.size + 1}…`);
       await new Promise((r) => setTimeout(r)); // let the UI repaint
-      const tex = `materials/deadlock_image/${key}.vtex`;
+      const tex = `materials/truejectiles/${key}.vtex`;
       files.push({ path: tex + "_c", data: encodeVtex(await rasterize(j.image, j.quality), j.quality, j.quality) });
       textures.set(key, tex);
     }
