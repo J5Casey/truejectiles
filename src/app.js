@@ -1,3 +1,4 @@
+import { findManager, sendToManager } from "./bridge.js";
 import { buildMod } from "./build.js";
 import { removeSolidBackground, capSize } from "./bg.js";
 
@@ -216,7 +217,7 @@ function renderSummary() {
   $("summary").textContent = on.length
     ? `${on.length} projectile(s) changed · ${pairs.size} texture(s) · about ${(bytes / 1048576 + on.length * 0.002).toFixed(1)} MB`
     : "Nothing applied yet: set up the brush on the right, then Apply.";
-  $("build").disabled = !on.length;
+  $("build").disabled = $("download").disabled = !on.length;
 }
 
 function render() { renderHeroes(); renderProjectiles(); renderBrush(); renderSummary(); }
@@ -370,20 +371,42 @@ async function init() {
       $("status").textContent = `Loaded ${f.name}.`;
     } catch (err) { $("status").textContent = "Couldn't load that config: " + err.message; }
   };
-  $("build").onclick = async () => {
-    const btn = $("build");
-    btn.disabled = true;
-    try {
-      const jobs = [...state.assign].map(([path, a]) => ({ path, size: a.size, quality: QUALITY_STEPS[a.quality], image: imageById(a.imageId) }));
-      const vpk = await buildMod(jobs, rasterize, (msg) => ($("status").textContent = msg));
-      const a = el("a", { href: URL.createObjectURL(new Blob([vpk], { type: "application/octet-stream" })), download: "truejectiles.vpk" });
-      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-      $("status").textContent = `Built truejectiles.vpk (${(vpk.length / 1048576).toFixed(1)} MB).`;
-    } catch (err) {
-      $("status").textContent = "Build failed: " + err.message;
-      console.error(err);
-    } finally { btn.disabled = !state.assign.size; }
+  const say = (msg) => ($("status").textContent = msg);
+  const build = () => {
+    const jobs = [...state.assign].map(([path, a]) => ({ path, size: a.size, quality: QUALITY_STEPS[a.quality], image: imageById(a.imageId) }));
+    return buildMod(jobs, rasterize, say);
   };
+  const download = (vpk) => {
+    const a = el("a", { href: URL.createObjectURL(new Blob([vpk], { type: "application/octet-stream" })), download: "truejectiles.vpk" });
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  };
+  const busy = async (fn) => {
+    $("build").disabled = $("download").disabled = true;
+    try { await fn(); } catch (err) { say("Build failed: " + err.message); console.error(err); }
+    finally { $("build").disabled = $("download").disabled = !state.assign.size; }
+  };
+  $("download").onclick = () => busy(async () => {
+    const vpk = await build();
+    download(vpk);
+    say(`Downloaded truejectiles.vpk (${(vpk.length / 1048576).toFixed(1)} MB). Drag it into Deadlock Mod Manager.`);
+  });
+  $("build").onclick = () => busy(async () => {
+    say("Looking for Deadlock Mod Manager…");
+    const port = await findManager();
+    const vpk = await build();
+    if (port === null) {
+      download(vpk);
+      say("Couldn't reach Deadlock Mod Manager, so the .vpk was downloaded instead. For 1-click: open the manager and turn on Settings → 1-click installs from mod builder sites (needs a manager version that supports TRUEjectiles).");
+      return;
+    }
+    try {
+      await sendToManager(port, vpk, `TRUEjectiles (${state.assign.size} projectile${state.assign.size === 1 ? "" : "s"})`);
+      say("Sent! Switch to Deadlock Mod Manager and confirm the install, then enable the mod there.");
+    } catch (err) {
+      download(vpk);
+      say(`Deadlock Mod Manager didn't take it (${err.message}), so the .vpk was downloaded instead.`);
+    }
+  });
   render();
 }
 

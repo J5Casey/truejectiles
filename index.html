@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRUEjectiles</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' http://127.0.0.1:43120 http://127.0.0.1:43121 http://127.0.0.1:43122 http://127.0.0.1:43123 http://127.0.0.1:43124; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="src/style.css">
 <script type="module" src="src/app.js"></script>
 </head>
@@ -94,8 +94,11 @@
 
 <footer>
   <div id="summary"></div>
-  <button id="build" type="button" class="primary"><img src="data/face.png" alt="" width="22" height="22"> Build truejectiles.vpk</button>
-  <p class="hint">Then drag the file into Deadlock Mod Manager (or add it as a local mod). Your setup autosaves in this browser.</p>
+  <div class="build-actions">
+    <button id="download" type="button" class="ghost-btn">Download .vpk</button>
+    <button id="build" type="button" class="primary"><img src="data/face.png" alt="" width="22" height="22"> Install in Deadlock Mod Manager</button>
+  </div>
+  <p class="hint">Install sends the mod straight to Deadlock Mod Manager on this computer (it asks you first). Or download the .vpk and drag it into the manager. Your setup autosaves in this browser.</p>
   <p id="status" role="status"></p>
 </footer>
 </body>
