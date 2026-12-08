@@ -147,6 +147,11 @@ export function scaleImage(bitmap, q) {
   return out;
 }
 
+function rasterize(image, q) {
+  const c = scaleImage(image.bitmap, q);
+  return new Uint8Array(c.getContext("2d").getImageData(0, 0, q, q).data.buffer);
+}
+
 function applyToSelected(patch) {
   for (const p of state.selected) Object.assign(state.config.get(p), patch);
   render();
@@ -174,6 +179,8 @@ async function init() {
   $("selNone").onclick = () => { state.selected.clear(); render(); };
   $("quality").oninput = (e) => applyToSelected({ quality: +e.target.value });
   $("size").oninput = (e) => applyToSelected({ size: sizeFromSlider(+e.target.value) });
+  $("allOn").onclick = () => { state.config.forEach((c) => (c.on = true)); render(); };
+  $("allOff").onclick = () => { state.config.forEach((c) => (c.on = false)); render(); };
   $("enableSel").onclick = () => applyToSelected({ on: true });
   $("disableSel").onclick = () => applyToSelected({ on: false });
   $("upload").onchange = async (e) => {
@@ -195,7 +202,7 @@ async function init() {
         path, size: c.size, quality: QUALITY_STEPS[c.quality], image: state.images.find((i) => i.id === c.imageId),
       }));
       if (!jobs.length) throw new Error("No projectiles are turned on.");
-      const vpk = await buildMod(jobs, scaleImage, (msg) => ($("status").textContent = msg));
+      const vpk = await buildMod(jobs, rasterize, (msg) => ($("status").textContent = msg));
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([vpk], { type: "application/octet-stream" }));
       a.download = "deadlock-image.vpk";
