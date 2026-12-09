@@ -13,7 +13,10 @@
 
   let top = $.GetContextPanel();
   while (top.GetParent()) top = top.GetParent();
-  if (top.FindChildTraverse("TjSkeleLayer")) return; // the HUD layout reloads; keep one runner
+  // The HUD (and this script's timers) is rebuilt every match, but a layer on the top panel would outlive it:
+  // replace any layer left by a previous HUD instead of trusting it. The on/off choice is an attribute on top.
+  const stale = top.FindChildTraverse("TjSkeleLayer");
+  if (stale) { stale.id = "TjSkeleLayerOld"; stale.DeleteAsync(0); }
 
   const isOff = () => top.GetAttributeString("tj_skele", "on") === "off";
   const frame = (p, f) => {
