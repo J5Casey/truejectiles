@@ -52,6 +52,7 @@
     const t = ++sayToken;
     $.Schedule(1.5, () => { if (say.IsValid() && t === sayToken) say.style.visibility = "collapse"; });
     sw.style.opacity = off ? "0.35" : "1.0";
+    if (!off && !running) run();   // switched back on: he runs across once right away
   });
   sw.style.opacity = isOff() ? "0.35" : "1.0";
   (function watchShop() {   // show the switch only while the shop is open
@@ -83,10 +84,12 @@
     step();
   }
 
+  let timer = 0;   // only the newest scheduled appearance counts, so an extra run never doubles the timers
   function later() {
     const gap = GAP_MIN - Math.log(1 - Math.random()) * GAP_MEAN;   // random, not a fixed timer
+    const t = ++timer;
     $.Schedule(gap, () => {
-      if (!top.IsValid() || !layer.IsValid() || running) return;
+      if (t !== timer || !top.IsValid() || !layer.IsValid() || running) return;
       if (isOff()) { later(); return; }
       run();
     });
