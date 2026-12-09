@@ -6,13 +6,14 @@ import { buildVpk } from "./vpk.js";
 
 // Built from the game's own single-sprite particle (hornet_mark_projectile_preview), children removed.
 // animSeconds: one pass through the texture's sprite sheet, for animated images.
-export function spriteParticle(texturePath, radius, animSeconds = 0) {
+// opacity: 0..1, the particles' alpha (the 4th value of their constant colour).
+export function spriteParticle(texturePath, radius, animSeconds = 0, opacity = 1) {
   return {
     _class: "CParticleSystemDefinition",
     m_bShouldHitboxesFallbackToRenderBounds: false,
     m_nMaxParticles: int(1),
     m_flConstantRadius: double(radius),
-    m_ConstantColor: [int(255), int(255), int(255), int(255)],
+    m_ConstantColor: [int(255), int(255), int(255), int(Math.round(255 * Math.min(1, Math.max(0, opacity))))],
     m_Renderers: [{
       _class: "C_OP_RenderSprites",
       m_bBlendFramesSeq0: false,
@@ -34,7 +35,7 @@ export function spriteParticle(texturePath, radius, animSeconds = 0) {
   };
 }
 
-// jobs: [{path: "particles/...vpcf", size, speed, quality, image: {id}}] (speed: animation multiplier)
+// jobs: [{path: "particles/...vpcf", size, speed, opacity, quality, image: {id}}] (speed: animation multiplier, opacity: percent)
 // rasterize(image, q) -> {rgba, width, height, sheet?: [{time, rect}]} (sheet for animated images)
 export async function buildMod(jobs, rasterize, progress = () => {}) {
   const files = [], textures = new Map();
@@ -49,7 +50,7 @@ export async function buildMod(jobs, rasterize, progress = () => {}) {
       textures.set(key, { tex, seconds: r.sheet ? r.sheet.reduce((s, f) => s + f.time, 0) : 0 });
     }
     const t = textures.get(key);
-    files.push({ path: j.path + "_c", data: encodeVpcf(spriteParticle(t.tex, j.size, t.seconds / (j.speed || 1)), { name: j.path }) });
+    files.push({ path: j.path + "_c", data: encodeVpcf(spriteParticle(t.tex, j.size, t.seconds / (j.speed || 1), (j.opacity ?? 100) / 100), { name: j.path }) });
   }
   progress("Packing VPK…");
   return buildVpk(files);

@@ -21,14 +21,16 @@ const clampInt = (v, lo, hi) => Math.min(hi, Math.max(lo, Math.round(Number(v) |
 // animation speed multiplier for animated images: 0.25x .. 3x in quarter steps
 const clampSpeed = (v) => Math.min(3, Math.max(0.25, Math.round((Number(v) || 1) * 4) / 4));
 const speedText = (s) => `${s}×`;
+// opacity in percent, 5..100
+const clampOpacity = (v) => Math.min(100, Math.max(5, Math.round((Number(v) || 100) / 5) * 5));
 
 const state = {
   catalog: null,
   hero: null,
   images: [], // {id, name, source: Blob (capped png, or the original animation), original, bitmap, frames, url, bg: {mode, tol}}
   // frames (animated images only): [{original, bitmap, delay ms}]; original/bitmap are then frame 0
-  brush: { imageId: BUILTIN, quality: 8, size: 24, speed: 1 }, // quality = index into QUALITY_STEPS
-  assign: new Map(), // particle path -> {imageId, quality, size, speed}
+  brush: { imageId: BUILTIN, quality: 8, size: 24, speed: 1, opacity: 100 }, // quality = index into QUALITY_STEPS
+  assign: new Map(), // particle path -> {imageId, quality, size, speed, opacity}
   paths: new Set(), // every known particle path
 };
 
@@ -221,7 +223,7 @@ function renderProjectiles() {
     if (img) swatch.append(el("img", { src: img.url, alt: img.name }));
     if (a && abIcon) { abIcon.className = "ab-badge"; swatch.append(abIcon); }
     const info = el("div", { className: "info" }, el("span", { className: "name", textContent: p.label }),
-      el("span", { className: "sub", textContent: a ? `${img?.name ?? "?"} · ${QUALITY_STEPS[a.quality]}px · ${a.size} units${img?.frames && (a.speed ?? 1) !== 1 ? " · " + speedText(a.speed) : ""}` : "game default" }));
+      el("span", { className: "sub", textContent: a ? `${img?.name ?? "?"} · ${QUALITY_STEPS[a.quality]}px · ${a.size} units${img?.frames && (a.speed ?? 1) !== 1 ? " · " + speedText(a.speed) : ""}${(a.opacity ?? 100) < 100 ? ` · ${a.opacity}% opaque` : ""}` : "game default" }));
     const apply = el("button", { type: "button", className: "accent", textContent: "Apply", onclick: () => paint([p.path]) });
     const x = el("button", { type: "button", className: "x", textContent: "×", title: "Back to the game's effect", disabled: !a, onclick: () => clear([p.path]) });
     return el("li", { className: a ? "on" : "" }, swatch, info, apply, x);
@@ -251,6 +253,8 @@ function renderBrush() {
   $("speedField").hidden = !img?.frames;
   $("speed").value = b.speed;
   $("speedOut").textContent = speedText(b.speed);
+  $("opacity").value = b.opacity;
+  $("opacityOut").textContent = `${b.opacity}%`;
   $("size").value = sliderFromSize(b.size);
   $("sizeOut").textContent = `${b.size} units`;
   drawPreview();
@@ -271,6 +275,7 @@ function drawPreview() {
   const small = scaleImage(bitmap, q);
   const px = Math.max(1, Math.min(160, ((state.brush.size * 2) / HERO_HEIGHT) * 160));
   ctx.imageSmoothingEnabled = false;
+  ctx.globalAlpha = state.brush.opacity / 100;
   ctx.drawImage(small, (c.width - px) / 2, c.height - px, px, px);
 }
 
@@ -342,10 +347,10 @@ async function restore(cfg) {
   state.assign.clear();
   for (const [path, a] of Object.entries(cfg.assign ?? {})) {
     if (!state.paths.has(path) || !imageById(a?.imageId)) continue;
-    state.assign.set(path, { imageId: a.imageId, quality: clampInt(a.quality, 0, 11), size: clampInt(a.size, SIZE_MIN, SIZE_MAX), speed: clampSpeed(a.speed ?? 1) });
+    state.assign.set(path, { imageId: a.imageId, quality: clampInt(a.quality, 0, 11), size: clampInt(a.size, SIZE_MIN, SIZE_MAX), speed: clampSpeed(a.speed ?? 1), opacity: clampOpacity(a.opacity ?? 100) });
   }
   const br = cfg.brush ?? {};
-  state.brush = { imageId: imageById(br.imageId) ? br.imageId : BUILTIN, quality: clampInt(br.quality ?? 8, 0, 11), size: clampInt(br.size ?? 24, SIZE_MIN, SIZE_MAX), speed: clampSpeed(br.speed ?? 1) };
+  state.brush = { imageId: imageById(br.imageId) ? br.imageId : BUILTIN, quality: clampInt(br.quality ?? 8, 0, 11), size: clampInt(br.size ?? 24, SIZE_MIN, SIZE_MAX), speed: clampSpeed(br.speed ?? 1), opacity: clampOpacity(br.opacity ?? 100) };
   $("status").textContent = "";
   render();
 }
@@ -399,6 +404,7 @@ async function init() {
   };
   $("heroFilter").oninput = renderHeroes;
   $("quality").oninput = (e) => { state.brush.quality = +e.target.value; renderBrush(); };
+  $("opacity").oninput = (e) => { state.brush.opacity = clampOpacity(e.target.value); renderBrush(); };
   $("speed").oninput = (e) => { state.brush.speed = clampSpeed(e.target.value); renderBrush(); };
   $("size").oninput = (e) => { state.brush.size = sizeFromSlider(+e.target.value); renderBrush(); };
   $("applyHero").onclick = () => paint(projectilesOf(state.hero).map((p) => p.path));
@@ -450,7 +456,7 @@ async function init() {
   };
   const say = (msg) => ($("status").textContent = msg);
   const build = () => {
-    const jobs = [...state.assign].map(([path, a]) => ({ path, size: a.size, speed: a.speed ?? 1, quality: QUALITY_STEPS[a.quality], image: imageById(a.imageId) }));
+    const jobs = [...state.assign].map(([path, a]) => ({ path, size: a.size, speed: a.speed ?? 1, opacity: a.opacity ?? 100, quality: QUALITY_STEPS[a.quality], image: imageById(a.imageId) }));
     return buildMod(jobs, rasterize, say);
   };
   const download = (vpk) => {
