@@ -18,14 +18,17 @@ const CONFIG_VERSION = 1;
 const sizeFromSlider = (v) => Math.round(SIZE_MIN * (SIZE_MAX / SIZE_MIN) ** (v / 1000));
 const sliderFromSize = (s) => Math.round((1000 * Math.log(s / SIZE_MIN)) / Math.log(SIZE_MAX / SIZE_MIN));
 const clampInt = (v, lo, hi) => Math.min(hi, Math.max(lo, Math.round(Number(v) || 0)));
+// animation speed multiplier for animated images: 0.25x .. 3x in quarter steps
+const clampSpeed = (v) => Math.min(3, Math.max(0.25, Math.round((Number(v) || 1) * 4) / 4));
+const speedText = (s) => `${s}×`;
 
 const state = {
   catalog: null,
   hero: null,
   images: [], // {id, name, source: Blob (capped png, or the original animation), original, bitmap, frames, url, bg: {mode, tol}}
   // frames (animated images only): [{original, bitmap, delay ms}]; original/bitmap are then frame 0
-  brush: { imageId: BUILTIN, quality: 8, size: 24 }, // quality = index into QUALITY_STEPS
-  assign: new Map(), // particle path -> {imageId, quality, size}
+  brush: { imageId: BUILTIN, quality: 8, size: 24, speed: 1 }, // quality = index into QUALITY_STEPS
+  assign: new Map(), // particle path -> {imageId, quality, size, speed}
   paths: new Set(), // every known particle path
 };
 
@@ -153,11 +156,11 @@ function rasterize(image, q) {
 }
 
 // The frame of an animated image showing now, and how long until the next one.
-function currentFrame(img) {
+function currentFrame(img, speed = 1) {
   const total = img.frames.reduce((s, f) => s + f.delay, 0);
-  let t = performance.now() % total, k = 0;
+  let t = (performance.now() * speed) % total, k = 0;
   while (k < img.frames.length - 1 && t >= img.frames[k].delay) t -= img.frames[k++].delay;
-  return { frame: img.frames[k], wait: img.frames[k].delay - t };
+  return { frame: img.frames[k], wait: (img.frames[k].delay - t) / speed };
 }
 
 // ── painting ────────────────────────────────────────────────────────────
@@ -218,7 +221,7 @@ function renderProjectiles() {
     if (img) swatch.append(el("img", { src: img.url, alt: img.name }));
     if (a && abIcon) { abIcon.className = "ab-badge"; swatch.append(abIcon); }
     const info = el("div", { className: "info" }, el("span", { className: "name", textContent: p.label }),
-      el("span", { className: "sub", textContent: a ? `${img?.name ?? "?"} · ${QUALITY_STEPS[a.quality]}px · ${a.size} units` : "game default" }));
+      el("span", { className: "sub", textContent: a ? `${img?.name ?? "?"} · ${QUALITY_STEPS[a.quality]}px · ${a.size} units${img?.frames && (a.speed ?? 1) !== 1 ? " · " + speedText(a.speed) : ""}` : "game default" }));
     const apply = el("button", { type: "button", className: "accent", textContent: "Apply", onclick: () => paint([p.path]) });
     const x = el("button", { type: "button", className: "x", textContent: "×", title: "Back to the game's effect", disabled: !a, onclick: () => clear([p.path]) });
     return el("li", { className: a ? "on" : "" }, swatch, info, apply, x);
@@ -245,6 +248,9 @@ function renderBrush() {
   $("quality").value = b.quality;
   const fq = img?.frames ? atlasLayout(img.frames.length, QUALITY_STEPS[b.quality]).fq : QUALITY_STEPS[b.quality];
   $("qualityOut").textContent = img?.frames ? `${fq}×${fq} px × ${img.frames.length} frames` : `${fq}×${fq} px`;
+  $("speedField").hidden = !img?.frames;
+  $("speed").value = b.speed;
+  $("speedOut").textContent = speedText(b.speed);
   $("size").value = sliderFromSize(b.size);
   $("sizeOut").textContent = `${b.size} units`;
   drawPreview();
@@ -258,7 +264,7 @@ function drawPreview() {
   if (!img) return;
   let bitmap = img.bitmap, q = QUALITY_STEPS[state.brush.quality];
   if (img.frames) {
-    const { frame, wait } = currentFrame(img);
+    const { frame, wait } = currentFrame(img, state.brush.speed);
     bitmap = frame.bitmap; q = atlasLayout(img.frames.length, q).fq;
     previewTimer = setTimeout(drawPreview, Math.max(16, wait));
   }
@@ -336,10 +342,10 @@ async function restore(cfg) {
   state.assign.clear();
   for (const [path, a] of Object.entries(cfg.assign ?? {})) {
     if (!state.paths.has(path) || !imageById(a?.imageId)) continue;
-    state.assign.set(path, { imageId: a.imageId, quality: clampInt(a.quality, 0, 11), size: clampInt(a.size, SIZE_MIN, SIZE_MAX) });
+    state.assign.set(path, { imageId: a.imageId, quality: clampInt(a.quality, 0, 11), size: clampInt(a.size, SIZE_MIN, SIZE_MAX), speed: clampSpeed(a.speed ?? 1) });
   }
   const br = cfg.brush ?? {};
-  state.brush = { imageId: imageById(br.imageId) ? br.imageId : BUILTIN, quality: clampInt(br.quality ?? 8, 0, 11), size: clampInt(br.size ?? 24, SIZE_MIN, SIZE_MAX) };
+  state.brush = { imageId: imageById(br.imageId) ? br.imageId : BUILTIN, quality: clampInt(br.quality ?? 8, 0, 11), size: clampInt(br.size ?? 24, SIZE_MIN, SIZE_MAX), speed: clampSpeed(br.speed ?? 1) };
   $("status").textContent = "";
   render();
 }
@@ -393,6 +399,7 @@ async function init() {
   };
   $("heroFilter").oninput = renderHeroes;
   $("quality").oninput = (e) => { state.brush.quality = +e.target.value; renderBrush(); };
+  $("speed").oninput = (e) => { state.brush.speed = clampSpeed(e.target.value); renderBrush(); };
   $("size").oninput = (e) => { state.brush.size = sizeFromSlider(+e.target.value); renderBrush(); };
   $("applyHero").onclick = () => paint(projectilesOf(state.hero).map((p) => p.path));
   $("clearHero").onclick = () => clear(projectilesOf(state.hero).map((p) => p.path));
@@ -443,7 +450,7 @@ async function init() {
   };
   const say = (msg) => ($("status").textContent = msg);
   const build = () => {
-    const jobs = [...state.assign].map(([path, a]) => ({ path, size: a.size, quality: QUALITY_STEPS[a.quality], image: imageById(a.imageId) }));
+    const jobs = [...state.assign].map(([path, a]) => ({ path, size: a.size, speed: a.speed ?? 1, quality: QUALITY_STEPS[a.quality], image: imageById(a.imageId) }));
     return buildMod(jobs, rasterize, say);
   };
   const download = (vpk) => {

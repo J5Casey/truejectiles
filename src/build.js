@@ -34,7 +34,7 @@ export function spriteParticle(texturePath, radius, animSeconds = 0) {
   };
 }
 
-// jobs: [{path: "particles/...vpcf", size, quality, image: {id}}]
+// jobs: [{path: "particles/...vpcf", size, speed, quality, image: {id}}] (speed: animation multiplier)
 // rasterize(image, q) -> {rgba, width, height, sheet?: [{time, rect}]} (sheet for animated images)
 export async function buildMod(jobs, rasterize, progress = () => {}) {
   const files = [], textures = new Map();
@@ -49,7 +49,7 @@ export async function buildMod(jobs, rasterize, progress = () => {}) {
       textures.set(key, { tex, seconds: r.sheet ? r.sheet.reduce((s, f) => s + f.time, 0) : 0 });
     }
     const t = textures.get(key);
-    files.push({ path: j.path + "_c", data: encodeVpcf(spriteParticle(t.tex, j.size, t.seconds), { name: j.path }) });
+    files.push({ path: j.path + "_c", data: encodeVpcf(spriteParticle(t.tex, j.size, t.seconds / (j.speed || 1)), { name: j.path }) });
   }
   progress("Packing VPK…");
   return buildVpk(files);
