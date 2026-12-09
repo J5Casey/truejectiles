@@ -8,7 +8,7 @@
  try {                          // test build: he comes by every few seconds
   const GAP_MIN = TEST ? 2 : 90;              // seconds, plus a random (exponential) extra on top
   const GAP_MEAN = TEST ? 5 : 360;
-  const FRAME_TIME = 0.025, FRAMES = 14, COLS = 8, ROWS = 2;
+  const FRAME_TIME = 0.016, FRAMES = 14, COLS = 8, ROWS = 2;
   const SHEET = "s2r://panorama/images/tj/skele_sheet_png.vtex";
   const SWITCH_W = 40, SWITCH_H = 80;         // the shop switch, in UI pixels
 
@@ -74,7 +74,7 @@
     const scrH = layer.actuallayoutheight / (layer.actualuiscale_y || 1);
     const H = Math.round(scrH * (0.85 + Math.random() * 0.1)), W = Math.round(H / 2);   // nearly full height
     const y = scrH - H;
-    const speed = (scrW + W * 2) / (0.8 + Math.random() * 0.4);    // crosses in 0.8 to 1.2 s
+    const speed = (scrW + W * 2) / (0.3 + Math.random() * 0.15);   // crosses in 0.3 to 0.45 s: barely there
     let x = scrW + 20, f = 0;
     Object.assign(skele.style, { width: W + "px", height: H + "px", visibility: "visible" });
     const step = () => {
