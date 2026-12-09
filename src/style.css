@@ -197,3 +197,4 @@ footer .hint, #status { grid-column: 1 / -1; margin: 0; }
 .ghost-btn { background: rgba(12, 10, 8, .7); color: var(--ink); border: 1px solid var(--line); padding: 11px 18px; border-radius: 999px; cursor: pointer; font-size: 15px; font-weight: 600; }
 .ghost-btn:hover:not(:disabled) { border-color: var(--gold); }
 .ghost-btn:disabled { opacity: .45; cursor: not-allowed; }
+.thumb .anim-badge { position: absolute; left: 3px; bottom: 3px; padding: 0 4px; border-radius: 4px; background: rgba(0, 0, 0, .75); color: var(--gold); font-size: 10px; font-weight: 700; line-height: 15px; pointer-events: none; }

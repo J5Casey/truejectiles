@@ -15,6 +15,39 @@ const FMT_RGBA8888 = 4;
 const FLAG_NO_LOD = 8;
 const FALLBACK_BYTES = 1024; // 8x8 BC7 blocks = 32x32 thumbnail
 const METADATA_BYTES = 128;
+const EXTRA_SHEET = 2;
+
+// Sprite sheet extra data (VTEX_EXTRA_DATA_SHEET), laid out like the game's animated
+// textures (e.g. materials/particle/anime/fire/fire_stylized_d_loop.vtex_c): one looping
+// sequence; per frame a display time and one image rect (cropped rect = uncropped rect).
+// Offsets are relative to the field that holds them.
+//   0  u32 sequences offset (8), u32 sequence count (1)
+//   8  sequence: u32 id, u8 clamp, u8 alphaCrop, u8 noColor, u8 noAlpha,
+//      u32 frames offset, u32 frame count, f32 total time, u32 name offset,
+//      u32 float params offset, u32 float params count
+//   40 name "0"
+//   44 frames: f32 display time, u32 images offset, u32 image count (12 bytes each)
+//   then images: uvCropped min.xy max.xy, uvUncropped min.xy max.xy (32 bytes each)
+function sheetBytes(frames) {
+  const n = frames.length, total = frames.reduce((s, f) => s + f.time, 0);
+  const out = new Uint8Array(44 + n * 44), dv = new DataView(out.buffer);
+  dv.setUint32(0, 8, true); dv.setUint32(4, 1, true);
+  dv.setUint32(16, 44 - 16, true); dv.setUint32(20, n, true);
+  dv.setFloat32(24, total, true);
+  dv.setUint32(28, 40 - 28, true);
+  out[40] = 0x30; // "0"
+  for (let i = 0; i < n; i++) {
+    const f = 44 + i * 12, img = 44 + n * 12 + i * 32;
+    dv.setFloat32(f, frames[i].time, true);
+    dv.setUint32(f + 4, img - (f + 4), true);
+    dv.setUint32(f + 8, 1, true);
+    for (let k = 0; k < 4; k++) {
+      dv.setFloat32(img + k * 4, frames[i].rect[k], true);
+      dv.setFloat32(img + 16 + k * 4, frames[i].rect[k], true);
+    }
+  }
+  return out;
+}
 
 function b64(s) {
   if (typeof Buffer !== 'undefined') return new Uint8Array(Buffer.from(s, 'base64'));
@@ -99,9 +132,10 @@ function bc7Image(px, w, h) {
 
 /**
  * @param {Uint8Array} rgba  width*height*4 bytes, straight RGBA, row 0 = top
+ * @param {{time: number, rect: number[]}[]} [opts.sheet] animation frames: seconds shown, UV rect [x0, y0, x1, y1]
  * @returns {Uint8Array} .vtex_c file
  */
-export function encodeVtex(rgba, width, height, { mipmaps = true } = {}) {
+export function encodeVtex(rgba, width, height, { mipmaps = true, sheet = null } = {}) {
   const ok = (n) => Number.isInteger(n) && n >= 1 && n <= 4096 && (n & (n - 1)) === 0;
   if (!ok(width) || !ok(height)) throw new RangeError('width/height must be powers of two in 1..4096');
   if (rgba.length !== width * height * 4) throw new RangeError('rgba length does not match width*height*4');
@@ -126,8 +160,10 @@ export function encodeVtex(rgba, width, height, { mipmaps = true } = {}) {
   const red2 = b64(RED2_B64);
 
   const dataStart = Math.ceil((0x30 + red2.length) / 16) * 16;
-  const hdrLen = 40 + 2 * 12; // VTEX header + 2 extra-data entries
-  const dataSize = hdrLen + FALLBACK_BYTES + METADATA_BYTES;
+  const sheetData = sheet ? sheetBytes(sheet) : null;
+  const extras = sheetData ? 3 : 2;
+  const hdrLen = 40 + extras * 12; // VTEX header + extra-data entries
+  const dataSize = hdrLen + FALLBACK_BYTES + METADATA_BYTES + (sheetData?.length ?? 0);
   const headSize = dataStart + dataSize;
   const mipBytes = mips.reduce((s, m) => s + m.w * m.h * 4, 0);
   const out = new Uint8Array(headSize + mipBytes);
@@ -157,12 +193,17 @@ export function encodeVtex(rgba, width, height, { mipmaps = true } = {}) {
   out[p + 27] = mips.length;
   dv.setUint32(p + 28, 0, true); // picmip0 res
   dv.setUint32(p + 32, 8, true); // extra data offset
-  dv.setUint32(p + 36, 2, true); // extra data count
+  dv.setUint32(p + 36, extras, true); // extra data count
   // entries: offsets are relative to their own offset field
   const e0 = p + 40, e1 = p + 52, fbPos = p + hdrLen, mdPos = fbPos + FALLBACK_BYTES;
   dv.setUint32(e0, 1, true); dv.setUint32(e0 + 4, fbPos - (e0 + 4), true); dv.setUint32(e0 + 8, FALLBACK_BYTES, true);
   dv.setUint32(e1, 3, true); dv.setUint32(e1 + 4, mdPos - (e1 + 4), true); dv.setUint32(e1 + 8, METADATA_BYTES, true);
   out.set(fallback, fbPos);
+  if (sheetData) {
+    const e2 = p + 64, shPos = mdPos + METADATA_BYTES;
+    dv.setUint32(e2, EXTRA_SHEET, true); dv.setUint32(e2 + 4, shPos - (e2 + 4), true); dv.setUint32(e2 + 8, sheetData.length, true);
+    out.set(sheetData, shPos);
+  }
   // metadata block stays zero (no display rect, range min/max 0), as in the reference
 
   let o = headSize;

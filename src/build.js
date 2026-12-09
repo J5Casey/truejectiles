@@ -5,7 +5,8 @@ import { resource } from "./kv3.js";
 import { buildVpk } from "./vpk.js";
 
 // Built from the game's own single-sprite particle (hornet_mark_projectile_preview), children removed.
-export function spriteParticle(texturePath, radius) {
+// animSeconds: one pass through the texture's sprite sheet, for animated images.
+export function spriteParticle(texturePath, radius, animSeconds = 0) {
   return {
     _class: "CParticleSystemDefinition",
     m_bShouldHitboxesFallbackToRenderBounds: false,
@@ -15,6 +16,8 @@ export function spriteParticle(texturePath, radius) {
     m_Renderers: [{
       _class: "C_OP_RenderSprites",
       m_bBlendFramesSeq0: false,
+      // fixed rate, not in FPS: the rate is passes through the sequence per second
+      ...(animSeconds > 0 ? { m_flAnimationRate: double(1 / animSeconds) } : {}),
       m_vecTexturesInput: [{ m_hTexture: resource(texturePath) }],
     }],
     m_Operators: [
@@ -32,7 +35,7 @@ export function spriteParticle(texturePath, radius) {
 }
 
 // jobs: [{path: "particles/...vpcf", size, quality, image: {id}}]
-// rasterize(image, q) -> Uint8Array RGBA of q*q pixels
+// rasterize(image, q) -> {rgba, width, height, sheet?: [{time, rect}]} (sheet for animated images)
 export async function buildMod(jobs, rasterize, progress = () => {}) {
   const files = [], textures = new Map();
   for (const j of jobs) {
@@ -41,10 +44,12 @@ export async function buildMod(jobs, rasterize, progress = () => {}) {
       progress(`Making texture ${textures.size + 1}…`);
       await new Promise((r) => setTimeout(r)); // let the UI repaint
       const tex = `materials/truejectiles/${key}.vtex`;
-      files.push({ path: tex + "_c", data: encodeVtex(await rasterize(j.image, j.quality), j.quality, j.quality) });
-      textures.set(key, tex);
+      const r = await rasterize(j.image, j.quality);
+      files.push({ path: tex + "_c", data: encodeVtex(r.rgba, r.width, r.height, r.sheet ? { mipmaps: false, sheet: r.sheet } : {}) });
+      textures.set(key, { tex, seconds: r.sheet ? r.sheet.reduce((s, f) => s + f.time, 0) : 0 });
     }
-    files.push({ path: j.path + "_c", data: encodeVpcf(spriteParticle(textures.get(key), j.size), { name: j.path }) });
+    const t = textures.get(key);
+    files.push({ path: j.path + "_c", data: encodeVpcf(spriteParticle(t.tex, j.size, t.seconds), { name: j.path }) });
   }
   progress("Packing VPK…");
   return buildVpk(files);
