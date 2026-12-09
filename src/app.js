@@ -459,6 +459,9 @@ async function init() {
     const jobs = [...state.assign].map(([path, a]) => ({ path, size: a.size, speed: a.speed ?? 1, opacity: a.opacity ?? 100, quality: QUALITY_STEPS[a.quality], image: imageById(a.imageId) }));
     return buildMod(jobs, rasterize, say);
   };
+  // anonymous usage count: an empty request to a fixed URL (no body, no cookies, no image data, no settings),
+  // answered with 204 by nginx; the only record is the server's access log line
+  const count = (kind) => fetch(`ping/${kind}`, { method: "GET", cache: "no-store", credentials: "omit", keepalive: true }).catch(() => {});
   const download = (vpk) => {
     const a = el("a", { href: URL.createObjectURL(new Blob([vpk], { type: "application/octet-stream" })), download: "truejectiles.vpk" });
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
@@ -470,7 +473,7 @@ async function init() {
   };
   $("download").onclick = () => busy(async () => {
     const vpk = await build();
-    download(vpk);
+    download(vpk); count("download");
     say(`Downloaded truejectiles.vpk (${(vpk.length / 1048576).toFixed(1)} MB). Drag it into Deadlock Mod Manager.`);
   });
   $("build").onclick = () => busy(async () => {
@@ -478,15 +481,16 @@ async function init() {
     const port = await findManager();
     const vpk = await build();
     if (port === null) {
-      download(vpk);
+      download(vpk); count("download");
       say("Couldn't reach Deadlock Mod Manager, so the .vpk was downloaded instead. For 1-click: open the manager and turn on Settings → 1-click installs from mod builder sites (needs a manager version that supports TRUEjectiles).");
       return;
     }
     try {
       await sendToManager(port, vpk, `TRUEjectiles (${state.assign.size} projectile${state.assign.size === 1 ? "" : "s"})`);
+      count("manager");
       say("Sent! Switch to Deadlock Mod Manager and confirm the install, then enable the mod there.");
     } catch (err) {
-      download(vpk);
+      download(vpk); count("download");
       say(`Deadlock Mod Manager didn't take it (${err.message}), so the .vpk was downloaded instead.`);
     }
   });
