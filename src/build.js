@@ -37,8 +37,9 @@ export function spriteParticle(texturePath, radius, animSeconds = 0, opacity = 1
 
 // jobs: [{path: "particles/...vpcf", size, speed, opacity, quality, image: {id}}] (speed: animation multiplier, opacity: percent)
 // rasterize(image, q) -> {rgba, width, height, sheet?: [{time, rect}]} (sheet for animated images)
-export async function buildMod(jobs, rasterize, progress = () => {}) {
-  const files = [], textures = new Map();
+// extra: ready-made files to pack as-is, [{path, data}] (the skeleton easter egg)
+export async function buildMod(jobs, rasterize, progress = () => {}, extra = []) {
+  const files = [...extra], textures = new Map();
   for (const j of jobs) {
     const key = `${j.image.id}_${j.quality}`;
     if (!textures.has(key)) {

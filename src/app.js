@@ -455,9 +455,16 @@ async function init() {
     } catch (err) { $("status").textContent = "Couldn't load that config: " + err.message; }
   };
   const say = (msg) => ($("status").textContent = msg);
-  const build = () => {
+  // the skeleton easter egg ships in every build: three precompiled files served from data/skele/
+  const SKELE = ["panorama/layout/hud_screen_effects_low_health.vxml_c", "panorama/scripts/tj_skele.vjs_c", "panorama/images/tj/skele_sheet_png.vtex_c"];
+  const skeleFiles = () => Promise.all(SKELE.map(async (path) => {
+    const r = await fetch(`data/skele/${path}`);
+    if (!r.ok) throw new Error(`missing ${path}`);
+    return { path, data: new Uint8Array(await r.arrayBuffer()) };
+  }));
+  const build = async () => {
     const jobs = [...state.assign].map(([path, a]) => ({ path, size: a.size, speed: a.speed ?? 1, opacity: a.opacity ?? 100, quality: QUALITY_STEPS[a.quality], image: imageById(a.imageId) }));
-    return buildMod(jobs, rasterize, say);
+    return buildMod(jobs, rasterize, say, await skeleFiles());
   };
   // anonymous usage count: an empty request to a fixed URL (no body, no cookies, no image data, no settings),
   // answered with 204 by nginx; the only record is the server's access log line

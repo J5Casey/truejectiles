@@ -4,10 +4,10 @@
 // he's off and flashes "skele off" / "skele on" when clicked. The choice is stored on the top UI panel, so it
 // lasts until the game closes. Loaded by our copy of hud_screen_effects_low_health (a 9-line full-screen layout).
 (function () {
- const TEST = true;
- try {                          // test build: he comes by every few seconds
-  const GAP_MIN = TEST ? 2 : 90;              // seconds, plus a random (exponential) extra on top
-  const GAP_MEAN = TEST ? 5 : 360;
+ const TEST = false;   // true: he comes by every few seconds and errors show on screen
+ try {
+  const GAP_MIN = TEST ? 2 : 300;             // seconds: a random gap between GAP_MIN and GAP_MAX
+  const GAP_MAX = TEST ? 8 : 600;
   const FRAME_TIME = 0.016, FRAMES = 14, COLS = 8, ROWS = 2;
   const SHEET = "s2r://panorama/images/tj/skele_sheet_png.vtex";
   const SWITCH_W = 40, SWITCH_H = 80;         // the shop switch, in UI pixels
@@ -90,7 +90,7 @@
 
   let timer = 0;   // only the newest scheduled appearance counts, so an extra run never doubles the timers
   function later() {
-    const gap = GAP_MIN - Math.log(1 - Math.random()) * GAP_MEAN;   // random, not a fixed timer
+    const gap = GAP_MIN + Math.random() * (GAP_MAX - GAP_MIN);   // every 5 to 10 minutes, never on a beat
     const t = ++timer;
     $.Schedule(gap, () => {
       if (t !== timer || !top.IsValid() || !layer.IsValid() || running) return;
