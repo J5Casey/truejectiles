@@ -4,7 +4,8 @@
 // he's off and flashes "skele off" / "skele on" when clicked. The choice is stored on the top UI panel, so it
 // lasts until the game closes. Loaded by our copy of hud_screen_effects_low_health (a 9-line full-screen layout).
 (function () {
-  const TEST = true;                          // test build: he comes by every few seconds
+ const TEST = true;
+ try {                          // test build: he comes by every few seconds
   const GAP_MIN = TEST ? 2 : 90;              // seconds, plus a random (exponential) extra on top
   const GAP_MEAN = TEST ? 5 : 360;
   const FRAME_TIME = 0.025, FRAMES = 14, COLS = 8, ROWS = 2;
@@ -15,8 +16,8 @@
   while (top.GetParent()) top = top.GetParent();
   // The HUD (and this script's timers) is rebuilt every match, but a layer on the top panel would outlive it:
   // replace any layer left by a previous HUD instead of trusting it. The on/off choice is an attribute on top.
-  const stale = top.FindChildTraverse("TjSkeleLayer");
-  if (stale) { stale.id = "TjSkeleLayerOld"; stale.DeleteAsync(0); }
+  // (a panel's id is read-only, so each layer gets a fresh id and old ones are found by prefix)
+  for (const c of top.Children()) if (c && c.IsValid() && String(c.id).startsWith("TjSkeleLayer")) c.DeleteAsync(0);
 
   const isOff = () => top.GetAttributeString("tj_skele", "on") === "off";
   const frame = (p, f) => {
@@ -30,7 +31,7 @@
     return p;
   };
 
-  const layer = $.CreatePanel("Panel", top, "TjSkeleLayer", { hittest: "false" });
+  const layer = $.CreatePanel("Panel", top, "TjSkeleLayer" + Date.now(), { hittest: "false" });
   Object.assign(layer.style, { width: "100%", height: "100%", zIndex: "100" });
   $.CreatePanel("GlobalClassListener", layer, "", { classes: "gShopOpen" });   // lets us see if the shop is open
 
@@ -98,4 +99,12 @@
     });
   }
   later();
+ } catch (err) {
+  $.Msg("tj_skele: " + err);
+  if (TEST) {
+   let t = $.GetContextPanel(); while (t.GetParent()) t = t.GetParent();
+   const l = $.CreatePanel("Label", t, "TjSkeleError" + Date.now(), { text: "skele error: " + err + " " + (err && err.stack || "") });
+   Object.assign(l.style, { color: "#ff3030", fontSize: "20px", margin: "40px", zIndex: "200" });
+  }
+ }
 })();
