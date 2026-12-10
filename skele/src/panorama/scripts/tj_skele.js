@@ -1,13 +1,14 @@
 "use strict";
 // TRUEjectiles easter egg: every so often a skeleton runs across the screen, nearly full height.
 // The on/off switch is a little skeleton in a corner of the shop (the cursor is only free there); it dims while
-// he's off and flashes "skele off" / "skele on" when clicked. The choice is stored on the top UI panel, so it
+// he's off. Clicks cycle on -> "skele off" -> "skele fast" (every few seconds) -> "skele on". The choice is stored on the top UI panel, so it
 // lasts until the game closes. Loaded by our copy of hud_screen_effects_low_health (a 9-line full-screen layout).
 (function () {
  const TEST = false;   // true: he comes by every few seconds and errors show on screen
  try {
   const GAP_MIN = TEST ? 2 : 300;             // seconds: a random gap between GAP_MIN and GAP_MAX
   const GAP_MAX = TEST ? 8 : 600;
+  const FAST_MIN = 2, FAST_MAX = 6;           // seconds between runs in fast mode
   const FRAME_TIME = 0.016, FRAMES = 14, COLS = 8, ROWS = 2;
   const SHEET = "s2r://panorama/images/tj/skele_sheet_png.vtex";
   const SWITCH_W = 40, SWITCH_H = 80;         // the shop switch, in UI pixels
@@ -19,7 +20,9 @@
   // (a panel's id is read-only, so each layer gets a fresh id and old ones are found by prefix)
   for (const c of top.Children()) if (c && c.IsValid() && String(c.id).startsWith("TjSkeleLayer")) c.DeleteAsync(0);
 
-  const isOff = () => top.GetAttributeString("tj_skele", "on") === "off";
+  const mode = () => top.GetAttributeString("tj_skele", "on");   // "on", "off" or "fast"
+  const isOff = () => mode() === "off";
+  const NEXT = { on: "off", off: "fast", fast: "on" };
   const frame = (p, f) => {
     const c = f % COLS, r = Math.floor(f / COLS) % ROWS;
     p.style.backgroundPosition = `${(c * 100) / (COLS - 1)}% ${(r * 100) / (ROWS - 1)}%`;
@@ -49,14 +52,15 @@
     fontSize: "22px", fontWeight: "bold", color: "#ffffff", textShadow: "0px 0px 4px 3.0 #000000", visibility: "collapse" });
   let sayToken = 0;
   sw.SetPanelEvent("onactivate", () => {
-    const off = !isOff();
-    top.SetAttributeString("tj_skele", off ? "off" : "on");
-    say.text = off ? "skele off" : "skele on";
+    const m = NEXT[mode()] || "on", off = m === "off";
+    top.SetAttributeString("tj_skele", m);
+    say.text = "skele " + m;
     say.style.visibility = "visible";
     const t = ++sayToken;
     $.Schedule(1.5, () => { if (say.IsValid() && t === sayToken) say.style.visibility = "collapse"; });
     sw.style.opacity = off ? "0.35" : "1.0";
-    if (!off && !running) run();   // switched back on: he runs across once right away
+    if (!off) { if (running) return; run(); }   // switched to fast or back on: he runs across right away,
+                                                 // and the next gap follows the new mode
   });
   sw.style.opacity = isOff() ? "0.35" : "1.0";
   (function watchShop() {   // show the switch only while the shop is open
@@ -90,7 +94,8 @@
 
   let timer = 0;   // only the newest scheduled appearance counts, so an extra run never doubles the timers
   function later() {
-    const gap = GAP_MIN + Math.random() * (GAP_MAX - GAP_MIN);   // every 5 to 10 minutes, never on a beat
+    const gap = mode() === "fast" ? FAST_MIN + Math.random() * (FAST_MAX - FAST_MIN)   // fast: every few seconds
+      : GAP_MIN + Math.random() * (GAP_MAX - GAP_MIN);   // every 5 to 10 minutes, never on a beat
     const t = ++timer;
     $.Schedule(gap, () => {
       if (t !== timer || !top.IsValid() || !layer.IsValid() || running) return;
