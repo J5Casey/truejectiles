@@ -6,7 +6,7 @@ set -e; cd "$(dirname "$0")"
 C="$HOME/.local/share/Steam/steamapps/common/Counter-Strike Global Offensive"
 A="$C/content/csgo_addons/remnyc"; G="$C/game/csgo_addons/remnyc"; RC=../../mods/rem-nyc/tools/rc.sh
 S=../../tools/s2v/Source2Viewer-CLI
-while ps -eo comm | grep -qix "deadlock.exe"; do sleep 30; done   # the compiler uses the GPU
+while pgrep -f '^[A-Za-z]:.*[\\/]deadlock\.exe' >/dev/null; do sleep 30; done   # the compiler uses the GPU
 rm -rf "$A/panorama" "$G/panorama"; mkdir -p "$A"; cp -r src/panorama "$A/"
 for f in $(cd src && find panorama -type f ! -name "*.png"); do
   "$RC" -i "Z:$(echo "$A/$f" | tr / '\\')" | grep -E "compiled|ERROR" | sed "s|^|$f: |"
