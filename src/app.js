@@ -489,7 +489,7 @@ async function init() {
     const vpk = await build();
     if (port === null) {
       download(vpk); count("download");
-      say("Couldn't reach Deadlock Mod Manager, so the .vpk was downloaded instead. For 1-click: open the manager and turn on Settings → 1-click installs from mod builder sites (needs a manager version that supports TRUEjectiles).");
+      say("Couldn't reach Deadlock Mod Manager, so the .vpk was downloaded instead. For 1-click: in the manager open Mod Sources → Builders, add TRUEjectiles (or add by URL: https://truejectiles.j5casey.win/builder.json) and turn on 1-click imports.");
       return;
     }
     try {

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": 1,
+  "id": "truejectiles",
+  "name": "TRUEjectiles",
+  "homepage": "https://truejectiles.j5casey.win/",
+  "description": "Turn any hero's projectiles into the \"True...\" Morgan Freeman meme, or any image or GIF you upload. Pick projectiles, size and quality. Everything is built in your browser; nothing is uploaded.",
+  "iconUrl": "https://truejectiles.j5casey.win/data/face.png",
+  "previewImageUrls": [
+    "https://truejectiles.j5casey.win/data/builder/preview-card.png",
+    "https://truejectiles.j5casey.win/data/builder/preview-site.png"
+  ]
+}
