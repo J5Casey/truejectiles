@@ -17,7 +17,7 @@ const files = [
 const dir = join(tmpdir(), "vpktest"); mkdirSync(dir, { recursive: true });
 const vpkPath = join(dir, "pak01_dir.vpk");
 writeFileSync(vpkPath, await buildVpk(files));
-const py = new URL("../../.venv/bin/python", import.meta.url).pathname;
+const py = new URL("../kit/.venv/bin/python", import.meta.url).pathname;
 const out = execFileSync(py, ["-I", "-c", `
 import vpk, sys
 p = vpk.open(sys.argv[1])
@@ -25,6 +25,6 @@ for path in sorted(p): f = p[path]; print(path, f.read().hex(), f.verify())
 `, vpkPath]).toString();
 console.log(out.trim());
 for (const f of files) if (!out.includes(f.path + " " + hex(f.data) + " True")) throw new Error("missing/bad " + f.path);
-const s2v = new URL("../../tools/s2v/Source2Viewer-CLI", import.meta.url).pathname;
+const s2v = new URL("../kit/s2v/Source2Viewer-CLI", import.meta.url).pathname;
 console.log(execFileSync(s2v, ["-i", vpkPath, "--vpk_list"]).toString().trim());
 console.log("vpk ok");

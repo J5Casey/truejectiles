@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Scan decompiled abilities/heroes vdata and list projectile particles per hero.
-Writes mods/true-projectiles/catalog.json: {hero: {ability: {"kind": ..., "particles": [...]}}}"""
+Writes mod/catalog.json: {hero: {ability: {"kind": ..., "particles": [...]}}}"""
 import json, re, sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 EX = ROOT / "extracted/scripts"
 KEYS = re.compile(r"\b(m_szBulletTravelTracerParticle|m_szChargedBulletTravelTracerParticle|m_TracerParticle|m_RicochetTracerParticle|m_particle)\s*=\s*resource_name:\"([^\"]+)\"")
 

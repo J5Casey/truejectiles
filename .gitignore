@@ -1,0 +1,8 @@
+deploy/
+skele/work/
+skele/out/
+node_modules/
+__pycache__/
+*.zip
+release/*/
+extracted/

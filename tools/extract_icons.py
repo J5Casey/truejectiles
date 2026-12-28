@@ -1,14 +1,14 @@
-"""Pull hero portraits and ability icons out of the game's VPK into truejectiles/data/icons/,
-and rewrite the site's catalog to point at them. Run after mods/truejectiles/catalog.py."""
+"""Pull hero portraits and ability icons out of the game's VPK into data/icons/,
+and rewrite the site's catalog to point at them. Run after mod/catalog.py."""
 import json, pathlib, subprocess, tempfile
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GAME = pathlib.Path.home() / ".local/share/Steam/steamapps/common/Deadlock/game/citadel/pak01_dir.vpk"
-S2V = ROOT / "tools/s2v/Source2Viewer-CLI"
-OUT = ROOT / "truejectiles/data/icons"
+S2V = ROOT / "kit/s2v/Source2Viewer-CLI"
+OUT = ROOT / "data/icons"
 
-cat = json.loads((ROOT / "mods/truejectiles/catalog.json").read_text())
+cat = json.loads((ROOT / "mod/catalog.json").read_text())
 wanted = {h.get("icon") for h in cat.values()} | {a.get("icon") for h in cat.values() for a in h["abilities"].values()}
 wanted.discard(None)
 OUT.mkdir(exist_ok=True)
@@ -29,5 +29,5 @@ for hero in cat.values():
     for item in [hero, *hero["abilities"].values()]:
         if item.get("icon") in names: item["icon"] = names[item["icon"]]
         else: item.pop("icon", None)
-(ROOT / "truejectiles/data/catalog.json").write_text(json.dumps(cat, indent=1))
+(ROOT / "data/catalog.json").write_text(json.dumps(cat, indent=1))
 print(len(names), "icons ->", OUT)

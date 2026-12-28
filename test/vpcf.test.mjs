@@ -1,4 +1,4 @@
-// Run: node --test truejectiles/test/   (needs tools/s2v/Source2Viewer-CLI and the Deadlock install for the originals)
+// Run: node --test test/   (needs kit/s2v/Source2Viewer-CLI and the Deadlock install for the originals)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -11,8 +11,8 @@ import { encodeVpcf, resourceId } from '../src/vpcf.js';
 import { resource, double, int } from '../src/kv3.js';
 import { parseKV3Text } from '../src/kv3text.js';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const CLI = path.join(root, 'tools/s2v/Source2Viewer-CLI');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const CLI = path.join(root, 'kit/s2v/Source2Viewer-CLI');
 const VPK = process.env.DEADLOCK_VPK || path.join(os.homedir(), '.local/share/Steam/steamapps/common/Deadlock/game/citadel/pak01_dir.vpk');
 const ORIG = path.join(root, 'extracted/vpcf/orig');
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'vpcf-test-'));

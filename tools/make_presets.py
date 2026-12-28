@@ -2,7 +2,7 @@
 image, and {normal,big,huge} x {transparent,background} for the spinning cube GIF.
 Guns get smaller Trues than abilities."""
 import json, pathlib
-ROOT = pathlib.Path(__file__).resolve().parent.parent / "truejectiles" / "data"
+ROOT = pathlib.Path(__file__).resolve().parent.parent / "data"
 SIZES = {"normal": (10, 24), "big": (20, 60), "huge": (40, 160)}  # (gun, ability)
 # (preset name prefix, image id, quality index, {bg name: bg})
 # The cube is 64 frames: quality 7 = 128px frames, a 1024x1024 sheet (4 MB) instead of 16 MB at 256px.
